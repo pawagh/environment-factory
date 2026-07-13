@@ -69,8 +69,11 @@ def _plot(P: np.ndarray, Y: np.ndarray, per_channel: dict, overall: float,
         ax.set_ylabel("predicted (pixels)")
         ax.set_xlim(-0.15, 1.15)
         ax.set_ylim(-0.05, 1.05)
+    valid = [v for v in per_channel.values() if not np.isnan(v)]
     fig.suptitle(f"Pixel reward model on held-out environments — "
-                 f"overall r = {overall:.3f}", fontsize=12)
+                 f"mean per-channel r = {np.mean(valid):.2f} "
+                 f"(concatenated r = {overall:.2f}, inflated by cross-channel "
+                 f"variance)", fontsize=12)
     fig.tight_layout()
     Path(out_png).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=120)
