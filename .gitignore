@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .DS_Store
+
+# bulk episode output stays local; the committed exemplar runs above remain tracked
+runs/
