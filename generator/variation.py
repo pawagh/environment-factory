@@ -216,3 +216,26 @@ _EASIER = [_remove_enemy, _remove_hazards, _slow_down_enemies, _add_cover]
 _NEUTRAL = [_add_enemy, _remove_enemy, _add_pickup, _remove_pickup,
             _add_hazard_patch, _remove_hazards, _add_cover, _move_entity,
             _speed_up_enemies, _slow_down_enemies]
+
+# named ops for targeted edits ("add a patrolling enemy" in the demo)
+NAMED_MUTATIONS = {
+    "add_enemy": _add_enemy, "remove_enemy": _remove_enemy,
+    "add_pickup": _add_pickup, "remove_pickup": _remove_pickup,
+    "add_hazard": _add_hazard_patch, "remove_hazard": _remove_hazards,
+    "add_cover": _add_cover, "move_entity": _move_entity,
+    "speed_up": _speed_up_enemies, "slow_down": _slow_down_enemies,
+}
+
+
+def apply_named_mutation(spec: EnvironmentSpec, op_name: str,
+                         seed: int) -> EnvironmentSpec:
+    """Targeted single edit (demo refinement path). Returns a NEW spec,
+    recalibrated but unvalidated — callers re-validate."""
+    rng = np.random.default_rng(seed)
+    mutated = copy.deepcopy(spec)
+    NAMED_MUTATIONS[op_name](mutated, rng)
+    mutated.name = f"{spec.name.split('_m')[0]}_m{seed & 0xFFFFFF:06x}"
+    mutated.metadata = {**spec.metadata, "source": "mutation",
+                        "parent": spec.name, "mutation": op_name}
+    return calibrate_time_budgets(_reset_auto_budgets(mutated),
+                                  mutated.metadata.get("difficulty", 0.5))
