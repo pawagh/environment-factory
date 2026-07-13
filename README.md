@@ -34,7 +34,7 @@ A 3D scene exporter is included to show the environment spec is engine-agnostic.
 pip install -r requirements.txt
 cp .env.example .env            # add ANTHROPIC_API_KEY (optional — see below)
 python demo.py                  # the 90-second demo
-python -m pytest tests/         # 71 tests, no API key needed
+python -m pytest tests/         # 69 tests, no API key needed
 ```
 
 Everything degrades gracefully without an API key: the demo runs the scripted A\* oracle, refinement uses keyword mutations, and all committed artifacts (environments, runs, charts) were producible key-free. The key enables the LLM policy's live reasoning and free-text environment generation.
