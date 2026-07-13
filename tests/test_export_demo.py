@@ -58,7 +58,8 @@ def test_session_runs_and_refines_headless(tmp_path, monkeypatch):
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     from demo import Session
-    session = Session("arena with cover and one enemy", "scripted")
+    session = Session("arena with cover and one enemy", "scripted",
+                      cache_dir=str(tmp_path))
     for _ in range(30):
         if session.done:
             break

@@ -54,8 +54,9 @@ DEFAULT_PROMPT = "arena with cover and a patrolling enemy guarding a gem"
 class Session:
     """One live environment + policy episode, mutable via refinement."""
 
-    def __init__(self, prompt: str, policy_name: str):
-        self.pipeline = GenerationPipeline()
+    def __init__(self, prompt: str, policy_name: str,
+                 cache_dir: str = "examples"):
+        self.pipeline = GenerationPipeline(cache_dir=cache_dir)
         self.policy_name = policy_name
         self.status = ""
         self.spec, report = self.pipeline.generate(prompt)
