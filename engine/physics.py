@@ -16,6 +16,9 @@ DT = 1.0 / 20.0
 PLAYER_SPEED = 4.0          # tiles / second
 PROJECTILE_SPEED = 6.0      # tiles / second
 DEFAULT_PROJECTILE_TTL = 60  # ticks
+CONTACT_EPS = 0.05          # resting contact counts as touching: collision
+                            # resolution parks the player exactly at the sum
+                            # of radii, so triggers need a small tolerance
 
 
 def step(world: World, action: Action, dt: float = DT) -> None:
@@ -165,7 +168,7 @@ def _resolve_triggers(world: World, player: Entity) -> None:
         if not entity.alive or entity.id == player.id:
             continue
         dist = math.hypot(px - entity.pos[0], py - entity.pos[1])
-        if dist >= player.radius + entity.radius:
+        if dist >= player.radius + entity.radius + CONTACT_EPS:
             continue
 
         if entity.type in ("pickup", "key"):
