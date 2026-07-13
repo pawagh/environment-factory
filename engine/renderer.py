@@ -48,19 +48,29 @@ ENTITY_CHARS = {
 }
 
 
+BACKDROP = (18, 18, 22)  # letterbox color outside the map
+
+
 def render_rgb(world: World, size: int = FRAME_SIZE) -> np.ndarray:
-    """Render the world as (size, size, 3) uint8 — the vision-policy input."""
-    img = Image.new("RGB", (size, size), TILE_COLORS[FLOOR])
+    """Render the world as (size, size, 3) uint8 — the vision-policy input.
+    Non-square maps are centered (letterboxed) so the map always sits in the
+    middle of the frame at a uniform tile scale."""
+    img = Image.new("RGB", (size, size), BACKDROP)
     draw = ImageDraw.Draw(img)
     scale = size / max(world.width, world.height)
+    ox = (size - world.width * scale) / 2
+    oy = (size - world.height * scale) / 2
 
+    draw.rectangle([ox, oy, ox + world.width * scale, oy + world.height * scale],
+                   fill=TILE_COLORS[FLOOR])
     for ty in range(world.height):
         for tx in range(world.width):
             tile = int(world.grid[ty, tx])
             if tile == FLOOR:
                 continue
             draw.rectangle(
-                [tx * scale, ty * scale, (tx + 1) * scale, (ty + 1) * scale],
+                [ox + tx * scale, oy + ty * scale,
+                 ox + (tx + 1) * scale, oy + (ty + 1) * scale],
                 fill=TILE_COLORS[tile],
             )
 
@@ -72,7 +82,7 @@ def render_rgb(world: World, size: int = FRAME_SIZE) -> np.ndarray:
         color = ENTITY_COLORS.get(e.type, (255, 255, 255))
         if e.type == "door" and e.props.get("open", False):
             color = tuple(c // 3 for c in color)  # open doors fade out
-        x, y = e.pos[0] * scale, e.pos[1] * scale
+        x, y = ox + e.pos[0] * scale, oy + e.pos[1] * scale
         r = e.radius * scale
         draw.ellipse([x - r, y - r, x + r, y + r], fill=color)
         if e.type == "player":
@@ -108,7 +118,11 @@ def render_pygame(world: World, surface) -> None:
 
     w, h = surface.get_size()
     scale = min(w, h) / max(world.width, world.height)
-    surface.fill(TILE_COLORS[FLOOR])
+    ox = (w - world.width * scale) / 2
+    oy = (h - world.height * scale) / 2
+    surface.fill(BACKDROP)
+    pygame.draw.rect(surface, TILE_COLORS[FLOOR],
+                     (ox, oy, world.width * scale, world.height * scale))
 
     for ty in range(world.height):
         for tx in range(world.width):
@@ -116,7 +130,7 @@ def render_pygame(world: World, surface) -> None:
             if tile == FLOOR:
                 continue
             pygame.draw.rect(surface, TILE_COLORS[tile],
-                             (tx * scale, ty * scale, scale + 1, scale + 1))
+                             (ox + tx * scale, oy + ty * scale, scale + 1, scale + 1))
 
     ordered = sorted(world.entities.values(), key=lambda e: e.type == "player")
     for e in ordered:
@@ -125,7 +139,7 @@ def render_pygame(world: World, surface) -> None:
         color = ENTITY_COLORS.get(e.type, (255, 255, 255))
         if e.type == "door" and e.props.get("open", False):
             color = tuple(c // 3 for c in color)
-        x, y = e.pos[0] * scale, e.pos[1] * scale
+        x, y = ox + e.pos[0] * scale, oy + e.pos[1] * scale
         r = max(2, e.radius * scale)
         pygame.draw.circle(surface, color, (x, y), r)
         if e.type == "player":

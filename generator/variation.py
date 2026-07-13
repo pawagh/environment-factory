@@ -36,7 +36,8 @@ def mutate(spec: EnvironmentSpec, seed: int,
     op = pool[int(rng.integers(len(pool)))]
     op(mutated, rng)
 
-    mutated.name = f"{spec.name}_m{seed}"
+    # collapse mutation chains: lineage lives in metadata["parent"]
+    mutated.name = f"{spec.name.split('_m')[0]}_m{seed & 0xFFFFFF:06x}"
     mutated.metadata = {**spec.metadata, "source": "mutation",
                         "parent": spec.name, "mutation": op.__name__.lstrip("_")}
     new_difficulty = float(np.clip(

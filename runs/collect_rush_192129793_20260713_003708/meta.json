@@ -1,0 +1,29 @@
+{
+  "prompt": "procedural collect_rush",
+  "seed": 192129793,
+  "policy": "scripted",
+  "success": true,
+  "steps": 166,
+  "total_reward": 4.0,
+  "objectives_fired_at": {
+    "has_gem_1_before_270": 26,
+    "has_gem_0_before_270": 77,
+    "has_gem_2_before_270": 113,
+    "reached_goal": 166
+  },
+  "wall_time_s": 0.18,
+  "fps": 20,
+  "frame_shape": [
+    256,
+    256,
+    3
+  ],
+  "action_order": [
+    "forward",
+    "backward",
+    "left",
+    "right",
+    "mouse_dx",
+    "mouse_dy"
+  ]
+}

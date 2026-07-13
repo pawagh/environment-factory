@@ -88,10 +88,10 @@ def calibrate_time_budgets(spec: EnvironmentSpec,
 
     relaxed = EnvironmentSpec(**{**spec.__dict__,
                                  "objectives": _strip_timers(spec.objectives)})
-    result = run_episode(relaxed, ScriptedPolicy(), max_ticks=600,
+    result = run_episode(relaxed, ScriptedPolicy(), max_ticks=200,
                          render_frames=False)
     if not result.success:
-        budget = 600  # structurally unsolvable — validator will reject anyway
+        budget = 200  # not solvable in-budget — validator will reject anyway
     else:
         slack = 1.8 - 0.5 * difficulty      # 1.8x at easy, 1.3x at hard
         budget = int(result.ticks * slack) + 10

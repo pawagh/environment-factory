@@ -24,7 +24,7 @@ DESCRIPTOR_NAMES = ["solve_ticks", "chain_depth", "threat_density",
 
 # bin edges per descriptor (values are clipped into the outer bins)
 BINS = {
-    "solve_ticks": [60, 120, 220],        # 4 bins: sprint/short/medium/long
+    "solve_ticks": [55, 95, 145],         # 4 bins within the 200-tick budget
     "chain_depth": [1, 2, 4],             # 4 bins: none/single/double/deep
     "threat_density": [0.5, 1.5, 3.0],    # per 100 floor tiles
     "hazard_coverage": [0.01, 0.06, 0.15],

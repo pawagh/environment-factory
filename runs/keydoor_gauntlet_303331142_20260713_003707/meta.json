@@ -1,0 +1,27 @@
+{
+  "prompt": "procedural keydoor_gauntlet",
+  "seed": 303331142,
+  "policy": "scripted",
+  "success": true,
+  "steps": 160,
+  "total_reward": 2.0,
+  "objectives_fired_at": {
+    "key_chain": 132,
+    "reached_goal": 160
+  },
+  "wall_time_s": 0.2,
+  "fps": 20,
+  "frame_shape": [
+    256,
+    256,
+    3
+  ],
+  "action_order": [
+    "forward",
+    "backward",
+    "left",
+    "right",
+    "mouse_dx",
+    "mouse_dy"
+  ]
+}

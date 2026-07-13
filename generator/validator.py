@@ -28,7 +28,8 @@ from .spec import OBJECTIVE_VOCABULARY, EnvironmentSpec
 MAX_GRID_SIDE = 32
 MIN_GRID_SIDE = 5
 MIN_SOLVE_TICKS = 25       # difficulty floor: trivially-solved envs are rejected
-DEFAULT_MAX_TICKS = 600    # oracle time budget (oracle is slow but thorough)
+DEFAULT_MAX_TICKS = 200    # oracle budget == the standard episode budget, so
+                           # "valid" means solvable within a recorded episode
 
 
 @dataclass

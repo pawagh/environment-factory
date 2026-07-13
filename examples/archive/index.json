@@ -4,7 +4,7 @@
     {
       "file": "arena_914669162.json",
       "cell": [
-        1,
+        2,
         0,
         1,
         0,
@@ -24,7 +24,7 @@
     {
       "file": "collect_rush_192129793.json",
       "cell": [
-        2,
+        3,
         1,
         0,
         0,
@@ -62,26 +62,6 @@
       "solve_ticks": 90
     },
     {
-      "file": "keydoor_gauntlet_397821911.json",
-      "cell": [
-        3,
-        3,
-        0,
-        0,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 233.0,
-        "chain_depth": 6.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9047619047619048,
-        "interactions": 7.0
-      },
-      "solve_ticks": 233
-    },
-    {
       "file": "dodge_room_756373207.json",
       "cell": [
         1,
@@ -104,7 +84,7 @@
     {
       "file": "arena_971890794.json",
       "cell": [
-        2,
+        3,
         0,
         1,
         0,
@@ -120,26 +100,6 @@
         "interactions": 3.0
       },
       "solve_ticks": 177
-    },
-    {
-      "file": "collect_rush_105727811.json",
-      "cell": [
-        3,
-        1,
-        0,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 395.0,
-        "chain_depth": 1.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 5.0
-      },
-      "solve_ticks": 395
     },
     {
       "file": "hazard_corridor_320300157.json",
@@ -164,7 +124,7 @@
     {
       "file": "keydoor_gauntlet_303331142.json",
       "cell": [
-        2,
+        3,
         3,
         0,
         0,
@@ -204,7 +164,7 @@
     {
       "file": "arena_692073037.json",
       "cell": [
-        1,
+        2,
         0,
         0,
         0,
@@ -242,9 +202,49 @@
       "solve_ticks": 129
     },
     {
-      "file": "collect_rush_529473177.json",
+      "file": "arena_462688302.json",
       "cell": [
         1,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      "descriptors": {
+        "solve_ticks": 82.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.7299270072992701,
+        "hazard_coverage": 0.0,
+        "open_ratio": 1.0,
+        "interactions": 2.0
+      },
+      "solve_ticks": 82
+    },
+    {
+      "file": "keydoor_gauntlet_512767400.json",
+      "cell": [
+        3,
+        3,
+        0,
+        0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 147.0,
+        "chain_depth": 4.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.0,
+        "open_ratio": 0.9142857142857143,
+        "interactions": 5.0
+      },
+      "solve_ticks": 147
+    },
+    {
+      "file": "collect_rush_529473177.json",
+      "cell": [
+        2,
         1,
         0,
         0,
@@ -260,46 +260,6 @@
         "interactions": 3.0
       },
       "solve_ticks": 97
-    },
-    {
-      "file": "keydoor_gauntlet_785163678.json",
-      "cell": [
-        1,
-        3,
-        0,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 101.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 5.0
-      },
-      "solve_ticks": 101
-    },
-    {
-      "file": "arena_399586917.json",
-      "cell": [
-        2,
-        0,
-        0,
-        0,
-        2,
-        1
-      ],
-      "descriptors": {
-        "solve_ticks": 132.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.4672897196261682,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 2.0
-      },
-      "solve_ticks": 132
     },
     {
       "file": "keydoor_gauntlet_1006669912.json",
@@ -322,29 +282,49 @@
       "solve_ticks": 68
     },
     {
-      "file": "arena_1058540660.json",
+      "file": "dodge_room_645729135.json",
       "cell": [
         3,
         0,
         1,
         0,
         2,
+        0
+      ],
+      "descriptors": {
+        "solve_ticks": 151.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.7092198581560284,
+        "hazard_coverage": 0.0,
+        "open_ratio": 1.0,
+        "interactions": 1.0
+      },
+      "solve_ticks": 151
+    },
+    {
+      "file": "arena_712087715.json",
+      "cell": [
+        1,
+        0,
+        0,
+        0,
+        2,
         1
       ],
       "descriptors": {
-        "solve_ticks": 259.0,
+        "solve_ticks": 92.0,
         "chain_depth": 0.0,
-        "threat_density": 0.5797101449275363,
+        "threat_density": 0.4608294930875576,
         "hazard_coverage": 0.0,
         "open_ratio": 1.0,
-        "interactions": 3.0
+        "interactions": 2.0
       },
-      "solve_ticks": 259
+      "solve_ticks": 92
     },
     {
       "file": "hazard_corridor_599467265.json",
       "cell": [
-        1,
+        2,
         0,
         0,
         3,
@@ -362,109 +342,69 @@
       "solve_ticks": 111
     },
     {
-      "file": "dodge_room_799975118.json",
-      "cell": [
-        0,
-        0,
-        1,
-        0,
-        2,
-        0
-      ],
-      "descriptors": {
-        "solve_ticks": 58.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.6097560975609756,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 1.0
-      },
-      "solve_ticks": 58
-    },
-    {
-      "file": "hazard_corridor_983161181.json",
+      "file": "hazard_corridor_320300157_m51467829.json",
       "cell": [
         2,
         0,
         0,
-        3,
         2,
-        0
+        2,
+        1
       ],
       "descriptors": {
-        "solve_ticks": 125.0,
+        "solve_ticks": 132.0,
         "chain_depth": 0.0,
         "threat_density": 0.0,
-        "hazard_coverage": 0.16,
+        "hazard_coverage": 0.1391304347826087,
         "open_ratio": 1.0,
-        "interactions": 1.0
+        "interactions": 2.0
       },
-      "solve_ticks": 125
+      "solve_ticks": 132
     },
     {
-      "file": "collect_rush_105727811_m51467829.json",
-      "cell": [
-        3,
-        1,
-        0,
-        0,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 257.0,
-        "chain_depth": 1.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 6.0
-      },
-      "solve_ticks": 257
-    },
-    {
-      "file": "arena_971890794_m256350255.json",
+      "file": "hazard_corridor_320300157_m256350255.json",
       "cell": [
         3,
         0,
-        1,
         0,
         2,
-        2
+        2,
+        1
       ],
       "descriptors": {
-        "solve_ticks": 231.0,
+        "solve_ticks": 154.0,
         "chain_depth": 0.0,
-        "threat_density": 0.7194244604316546,
-        "hazard_coverage": 0.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.1391304347826087,
         "open_ratio": 1.0,
-        "interactions": 4.0
+        "interactions": 2.0
       },
-      "solve_ticks": 231
+      "solve_ticks": 154
     },
     {
-      "file": "collect_rush_529473177_m297528101.json",
+      "file": "collect_rush_529473177_m814164271.json",
       "cell": [
-        0,
+        2,
         1,
-        0,
+        1,
         0,
         2,
         1
       ],
       "descriptors": {
-        "solve_ticks": 53.0,
+        "solve_ticks": 97.0,
         "chain_depth": 1.0,
-        "threat_density": 0.0,
+        "threat_density": 0.7092198581560284,
         "hazard_coverage": 0.0,
         "open_ratio": 1.0,
-        "interactions": 2.0
+        "interactions": 3.0
       },
-      "solve_ticks": 53
+      "solve_ticks": 97
     },
     {
-      "file": "keydoor_gauntlet_785163678_m129352687.json",
+      "file": "keydoor_gauntlet_512767400_m129352687.json",
       "cell": [
-        1,
+        3,
         3,
         1,
         0,
@@ -472,34 +412,14 @@
         2
       ],
       "descriptors": {
-        "solve_ticks": 101.0,
+        "solve_ticks": 147.0,
         "chain_depth": 4.0,
         "threat_density": 0.78125,
         "hazard_coverage": 0.0,
         "open_ratio": 0.9142857142857143,
         "interactions": 5.0
       },
-      "solve_ticks": 101
-    },
-    {
-      "file": "keydoor_gauntlet_785163678_m739805459.json",
-      "cell": [
-        1,
-        3,
-        0,
-        0,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 115.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 115
+      "solve_ticks": 147
     },
     {
       "file": "arena_914669162_m1005357595.json",
@@ -522,84 +442,24 @@
       "solve_ticks": 120
     },
     {
-      "file": "collect_rush_192129793_m930808741.json",
-      "cell": [
-        2,
-        1,
-        1,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 202.0,
-        "chain_depth": 1.0,
-        "threat_density": 0.6060606060606061,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 4.0
-      },
-      "solve_ticks": 202
-    },
-    {
-      "file": "arena_971890794_m256350255_m986343274.json",
+      "file": "keydoor_gauntlet_303331142_m866163363.json",
       "cell": [
         3,
-        0,
-        0,
+        3,
+        1,
         0,
         2,
-        2
+        3
       ],
       "descriptors": {
-        "solve_ticks": 231.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.3597122302158273,
+        "solve_ticks": 160.0,
+        "chain_depth": 6.0,
+        "threat_density": 0.5847953216374269,
         "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 4.0
+        "open_ratio": 0.9047619047619048,
+        "interactions": 7.0
       },
-      "solve_ticks": 231
-    },
-    {
-      "file": "hazard_corridor_320300157_m866163363.json",
-      "cell": [
-        2,
-        0,
-        1,
-        2,
-        2,
-        0
-      ],
-      "descriptors": {
-        "solve_ticks": 168.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.8695652173913043,
-        "hazard_coverage": 0.1391304347826087,
-        "open_ratio": 1.0,
-        "interactions": 1.0
-      },
-      "solve_ticks": 168
-    },
-    {
-      "file": "hazard_corridor_85714716_m246548145.json",
-      "cell": [
-        1,
-        0,
-        0,
-        2,
-        2,
-        1
-      ],
-      "descriptors": {
-        "solve_ticks": 105.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.1411764705882353,
-        "open_ratio": 1.0,
-        "interactions": 2.0
-      },
-      "solve_ticks": 105
+      "solve_ticks": 160
     },
     {
       "file": "dodge_room_756373207_m1054911532.json",
@@ -624,7 +484,7 @@
     {
       "file": "arena_914669162_m495943736.json",
       "cell": [
-        1,
+        2,
         0,
         1,
         1,
@@ -642,129 +502,209 @@
       "solve_ticks": 97
     },
     {
-      "file": "keydoor_gauntlet_298392010_m290641404.json",
+      "file": "hazard_corridor_320300157_m937676807.json",
       "cell": [
         2,
-        3,
         0,
         1,
         2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 129.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 5.0
-      },
-      "solve_ticks": 129
-    },
-    {
-      "file": "hazard_corridor_599467265_m964707725.json",
-      "cell": [
-        1,
-        0,
-        0,
-        3,
-        2,
-        1
-      ],
-      "descriptors": {
-        "solve_ticks": 115.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.16,
-        "open_ratio": 1.0,
-        "interactions": 2.0
-      },
-      "solve_ticks": 115
-    },
-    {
-      "file": "keydoor_gauntlet_298392010_m290641404_m925746374.json",
-      "cell": [
-        2,
-        3,
-        1,
-        1,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 129.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.78125,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 5.0
-      },
-      "solve_ticks": 129
-    },
-    {
-      "file": "dodge_room_682761077_m520673771.json",
-      "cell": [
-        1,
-        0,
-        0,
-        0,
         2,
         0
       ],
       "descriptors": {
-        "solve_ticks": 114.0,
+        "solve_ticks": 131.0,
         "chain_depth": 0.0,
-        "threat_density": 0.45662100456621,
-        "hazard_coverage": 0.0,
+        "threat_density": 0.8695652173913043,
+        "hazard_coverage": 0.1391304347826087,
         "open_ratio": 1.0,
         "interactions": 1.0
       },
-      "solve_ticks": 114
+      "solve_ticks": 131
     },
     {
-      "file": "collect_rush_529473177_m53919130.json",
+      "file": "collect_rush_529473177_m828431586.json",
+      "cell": [
+        2,
+        1,
+        0,
+        0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 126.0,
+        "chain_depth": 1.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.0,
+        "open_ratio": 1.0,
+        "interactions": 4.0
+      },
+      "solve_ticks": 126
+    },
+    {
+      "file": "arena_914669162_m495943736_m217874739.json",
+      "cell": [
+        2,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 123.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.7272727272727273,
+        "hazard_coverage": 0.01384083044982699,
+        "open_ratio": 1.0,
+        "interactions": 4.0
+      },
+      "solve_ticks": 123
+    },
+    {
+      "file": "arena_462688302_m290641404.json",
       "cell": [
         1,
+        0,
         1,
         1,
+        2,
+        1
+      ],
+      "descriptors": {
+        "solve_ticks": 80.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.7299270072992701,
+        "hazard_coverage": 0.027777777777777776,
+        "open_ratio": 1.0,
+        "interactions": 2.0
+      },
+      "solve_ticks": 80
+    },
+    {
+      "file": "arena_971890794_m383630031.json",
+      "cell": [
+        3,
+        0,
+        0,
         0,
         2,
         1
       ],
       "descriptors": {
-        "solve_ticks": 97.0,
-        "chain_depth": 1.0,
-        "threat_density": 0.7092198581560284,
+        "solve_ticks": 177.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.3597122302158273,
         "hazard_coverage": 0.0,
         "open_ratio": 1.0,
         "interactions": 3.0
       },
-      "solve_ticks": 97
+      "solve_ticks": 177
     },
     {
-      "file": "arena_1058540660_m468895937.json",
+      "file": "keydoor_gauntlet_1006669912_m468895937.json",
+      "cell": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        1
+      ],
+      "descriptors": {
+        "solve_ticks": 64.0,
+        "chain_depth": 2.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.02197802197802198,
+        "open_ratio": 0.9340659340659341,
+        "interactions": 3.0
+      },
+      "solve_ticks": 64
+    },
+    {
+      "file": "keydoor_gauntlet_298392010_m691755667.json",
+      "cell": [
+        2,
+        3,
+        0,
+        1,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 137.0,
+        "chain_depth": 4.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.02857142857142857,
+        "open_ratio": 0.9142857142857143,
+        "interactions": 5.0
+      },
+      "solve_ticks": 137
+    },
+    {
+      "file": "keydoor_gauntlet_303331142_m17673210.json",
+      "cell": [
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "descriptors": {
+        "solve_ticks": 160.0,
+        "chain_depth": 6.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.015873015873015872,
+        "open_ratio": 0.9047619047619048,
+        "interactions": 7.0
+      },
+      "solve_ticks": 160
+    },
+    {
+      "file": "dodge_room_645729135_m124666511.json",
       "cell": [
         3,
         0,
         1,
         1,
         2,
-        1
+        0
       ],
       "descriptors": {
-        "solve_ticks": 259.0,
+        "solve_ticks": 151.0,
         "chain_depth": 0.0,
-        "threat_density": 0.5797101449275363,
-        "hazard_coverage": 0.0110803324099723,
+        "threat_density": 0.7092198581560284,
+        "hazard_coverage": 0.010380622837370242,
         "open_ratio": 1.0,
-        "interactions": 3.0
+        "interactions": 1.0
       },
-      "solve_ticks": 259
+      "solve_ticks": 151
     },
     {
-      "file": "hazard_corridor_320300157_m866163363_m299229991.json",
+      "file": "dodge_room_645729135_m124666511_m944535519.json",
       "cell": [
         2,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "descriptors": {
+        "solve_ticks": 135.0,
+        "chain_depth": 0.0,
+        "threat_density": 1.0638297872340425,
+        "hazard_coverage": 0.010380622837370242,
+        "open_ratio": 1.0,
+        "interactions": 1.0
+      },
+      "solve_ticks": 135
+    },
+    {
+      "file": "hazard_corridor_320300157_m937676807_m299229991.json",
+      "cell": [
+        3,
         0,
         1,
         2,
@@ -772,177 +712,117 @@
         1
       ],
       "descriptors": {
-        "solve_ticks": 169.0,
+        "solve_ticks": 156.0,
         "chain_depth": 0.0,
         "threat_density": 0.8695652173913043,
         "hazard_coverage": 0.1391304347826087,
         "open_ratio": 1.0,
         "interactions": 2.0
       },
-      "solve_ticks": 169
+      "solve_ticks": 156
     },
     {
-      "file": "dodge_room_799975118_m379305377.json",
+      "file": "dodge_room_645729135_m124666511_m944535519_m549628497.json",
       "cell": [
+        3,
         0,
-        0,
-        0,
-        0,
-        2,
-        0
-      ],
-      "descriptors": {
-        "solve_ticks": 58.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 1.0
-      },
-      "solve_ticks": 58
-    },
-    {
-      "file": "collect_rush_529473177_m53919130_m259929011.json",
-      "cell": [
-        1,
-        1,
         1,
         1,
         2,
         1
       ],
       "descriptors": {
-        "solve_ticks": 97.0,
-        "chain_depth": 1.0,
-        "threat_density": 0.7092198581560284,
-        "hazard_coverage": 0.020833333333333332,
+        "solve_ticks": 158.0,
+        "chain_depth": 0.0,
+        "threat_density": 1.0638297872340425,
+        "hazard_coverage": 0.010380622837370242,
         "open_ratio": 1.0,
-        "interactions": 3.0
+        "interactions": 2.0
       },
-      "solve_ticks": 97
+      "solve_ticks": 158
     },
     {
-      "file": "keydoor_gauntlet_397821911_m394501790.json",
+      "file": "arena_712087715_m332821047.json",
       "cell": [
-        3,
-        3,
         1,
         0,
+        0,
+        1,
         2,
-        3
+        1
       ],
       "descriptors": {
-        "solve_ticks": 233.0,
-        "chain_depth": 6.0,
-        "threat_density": 0.5847953216374269,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9047619047619048,
-        "interactions": 7.0
+        "solve_ticks": 92.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.4608294930875576,
+        "hazard_coverage": 0.017777777777777778,
+        "open_ratio": 1.0,
+        "interactions": 2.0
       },
-      "solve_ticks": 233
+      "solve_ticks": 92
     },
     {
-      "file": "keydoor_gauntlet_298392010_m290641404_m567750832.json",
+      "file": "hazard_corridor_320300157_m51467829_m908196304.json",
       "cell": [
         2,
+        0,
+        0,
         3,
-        0,
-        1,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 163.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 163
-    },
-    {
-      "file": "arena_399586917_m502189141.json",
-      "cell": [
-        2,
-        0,
-        0,
-        1,
         2,
         1
       ],
       "descriptors": {
         "solve_ticks": 132.0,
         "chain_depth": 0.0,
-        "threat_density": 0.4672897196261682,
-        "hazard_coverage": 0.017777777777777778,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.1565217391304348,
         "open_ratio": 1.0,
         "interactions": 2.0
       },
       "solve_ticks": 132
     },
     {
-      "file": "hazard_corridor_320300157_m336703455.json",
+      "file": "hazard_corridor_320300157_m937676807_m299229991_m468930672.json",
       "cell": [
-        2,
+        3,
         0,
-        0,
-        2,
+        1,
+        3,
         2,
         1
       ],
       "descriptors": {
-        "solve_ticks": 142.0,
+        "solve_ticks": 156.0,
         "chain_depth": 0.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.1391304347826087,
+        "threat_density": 0.8695652173913043,
+        "hazard_coverage": 0.16521739130434782,
         "open_ratio": 1.0,
         "interactions": 2.0
       },
-      "solve_ticks": 142
+      "solve_ticks": 156
     },
     {
-      "file": "keydoor_gauntlet_298392010_m290641404_m567750832_m896726608.json",
+      "file": "hazard_corridor_320300157_m937676807_m263464146.json",
       "cell": [
-        3,
-        3,
-        1,
-        1,
         2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 225.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.78125,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 225
-    },
-    {
-      "file": "arena_1058540660_m711549453.json",
-      "cell": [
-        3,
-        0,
-        0,
         0,
         2,
-        1
+        2,
+        2,
+        0
       ],
       "descriptors": {
-        "solve_ticks": 259.0,
+        "solve_ticks": 131.0,
         "chain_depth": 0.0,
-        "threat_density": 0.2898550724637681,
-        "hazard_coverage": 0.0,
+        "threat_density": 1.7391304347826086,
+        "hazard_coverage": 0.1391304347826087,
         "open_ratio": 1.0,
-        "interactions": 3.0
+        "interactions": 1.0
       },
-      "solve_ticks": 259
+      "solve_ticks": 131
     },
     {
-      "file": "dodge_room_756373207_m1054911532_m80344280.json",
+      "file": "dodge_room_756373207_m1054911532_m937517553.json",
       "cell": [
         1,
         0,
@@ -962,110 +842,250 @@
       "solve_ticks": 83
     },
     {
-      "file": "keydoor_gauntlet_785163678_m861848136.json",
+      "file": "collect_rush_529473177_m828431586_m332603437.json",
       "cell": [
+        2,
         1,
-        3,
         0,
         1,
         2,
         2
       ],
       "descriptors": {
-        "solve_ticks": 108.0,
-        "chain_depth": 4.0,
+        "solve_ticks": 121.0,
+        "chain_depth": 1.0,
         "threat_density": 0.0,
-        "hazard_coverage": 0.014285714285714285,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 5.0
-      },
-      "solve_ticks": 108
-    },
-    {
-      "file": "keydoor_gauntlet_1006669912_m156410620.json",
-      "cell": [
-        1,
-        2,
-        0,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 82.0,
-        "chain_depth": 2.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9340659340659341,
+        "hazard_coverage": 0.013888888888888888,
+        "open_ratio": 1.0,
         "interactions": 4.0
       },
-      "solve_ticks": 82
+      "solve_ticks": 121
     },
     {
-      "file": "hazard_corridor_320300157_m866163363_m299229991_m235694911.json",
+      "file": "arena_914669162_m495943736_m217874739_m80344280.json",
       "cell": [
         2,
         0,
+        0,
         1,
-        3,
         2,
-        1
+        2
       ],
       "descriptors": {
-        "solve_ticks": 169.0,
+        "solve_ticks": 123.0,
         "chain_depth": 0.0,
-        "threat_density": 0.8695652173913043,
-        "hazard_coverage": 0.16521739130434782,
+        "threat_density": 0.36363636363636365,
+        "hazard_coverage": 0.01384083044982699,
         "open_ratio": 1.0,
-        "interactions": 2.0
+        "interactions": 4.0
       },
-      "solve_ticks": 169
+      "solve_ticks": 123
     },
     {
-      "file": "keydoor_gauntlet_298392010_m290641404_m567750832_m896726608_m349060713.json",
-      "cell": [
-        3,
-        3,
-        2,
-        1,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 269.0,
-        "chain_depth": 4.0,
-        "threat_density": 1.5625,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 269
-    },
-    {
-      "file": "arena_914669162_m1005357595_m689549422.json",
+      "file": "arena_914669162_m1005357595_m6609599.json",
       "cell": [
         2,
         0,
-        1,
-        1,
+        0,
+        0,
         2,
         2
       ],
       "descriptors": {
         "solve_ticks": 120.0,
         "chain_depth": 0.0,
-        "threat_density": 0.7272727272727273,
-        "hazard_coverage": 0.01384083044982699,
+        "threat_density": 0.36363636363636365,
+        "hazard_coverage": 0.0,
         "open_ratio": 1.0,
         "interactions": 4.0
       },
       "solve_ticks": 120
     },
     {
-      "file": "arena_914669162_m495943736_m580258563.json",
+      "file": "keydoor_gauntlet_512767400_m129352687_m887938858.json",
       "cell": [
+        3,
+        3,
+        2,
+        0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 147.0,
+        "chain_depth": 4.0,
+        "threat_density": 1.5625,
+        "hazard_coverage": 0.0,
+        "open_ratio": 0.9142857142857143,
+        "interactions": 5.0
+      },
+      "solve_ticks": 147
+    },
+    {
+      "file": "arena_692073037_m945574718.json",
+      "cell": [
+        2,
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "descriptors": {
+        "solve_ticks": 113.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.46296296296296297,
+        "hazard_coverage": 0.013333333333333334,
+        "open_ratio": 1.0,
+        "interactions": 2.0
+      },
+      "solve_ticks": 113
+    },
+    {
+      "file": "hazard_corridor_320300157_m51467829_m908196304_m99101893.json",
+      "cell": [
+        3,
+        0,
+        0,
+        3,
+        2,
+        1
+      ],
+      "descriptors": {
+        "solve_ticks": 151.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.1565217391304348,
+        "open_ratio": 1.0,
+        "interactions": 2.0
+      },
+      "solve_ticks": 151
+    },
+    {
+      "file": "keydoor_gauntlet_298392010_m37204407.json",
+      "cell": [
+        2,
+        3,
         1,
         0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 129.0,
+        "chain_depth": 4.0,
+        "threat_density": 0.78125,
+        "hazard_coverage": 0.0,
+        "open_ratio": 0.9142857142857143,
+        "interactions": 5.0
+      },
+      "solve_ticks": 129
+    },
+    {
+      "file": "collect_rush_529473177_m828431586_m332603437_m102231285.json",
+      "cell": [
+        3,
+        1,
+        0,
+        1,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 149.0,
+        "chain_depth": 1.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.013888888888888888,
+        "open_ratio": 1.0,
+        "interactions": 5.0
+      },
+      "solve_ticks": 149
+    },
+    {
+      "file": "collect_rush_529473177_m814164271_m945071175.json",
+      "cell": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 110.0,
+        "chain_depth": 1.0,
+        "threat_density": 0.7092198581560284,
+        "hazard_coverage": 0.0,
+        "open_ratio": 1.0,
+        "interactions": 4.0
+      },
+      "solve_ticks": 110
+    },
+    {
+      "file": "hazard_corridor_320300157_m937676807_m689549422.json",
+      "cell": [
+        2,
+        0,
+        1,
+        3,
+        2,
+        0
+      ],
+      "descriptors": {
+        "solve_ticks": 131.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.8695652173913043,
+        "hazard_coverage": 0.16521739130434782,
+        "open_ratio": 1.0,
+        "interactions": 1.0
+      },
+      "solve_ticks": 131
+    },
+    {
+      "file": "collect_rush_529473177_m828431586_m332603437_m102231285_m426449142.json",
+      "cell": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 144.0,
+        "chain_depth": 1.0,
+        "threat_density": 0.7092198581560284,
+        "hazard_coverage": 0.013888888888888888,
+        "open_ratio": 1.0,
+        "interactions": 5.0
+      },
+      "solve_ticks": 144
+    },
+    {
+      "file": "arena_914669162_m1005357595_m6609599_m76674441.json",
+      "cell": [
+        3,
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "descriptors": {
+        "solve_ticks": 145.0,
+        "chain_depth": 0.0,
+        "threat_density": 0.36363636363636365,
+        "hazard_coverage": 0.0,
+        "open_ratio": 1.0,
+        "interactions": 5.0
+      },
+      "solve_ticks": 145
+    },
+    {
+      "file": "collect_rush_529473177_m522967117.json",
+      "cell": [
+        2,
+        1,
         0,
         1,
         2,
@@ -1073,193 +1093,33 @@
       ],
       "descriptors": {
         "solve_ticks": 97.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.36363636363636365,
-        "hazard_coverage": 0.01384083044982699,
+        "chain_depth": 1.0,
+        "threat_density": 0.0,
+        "hazard_coverage": 0.027777777777777776,
         "open_ratio": 1.0,
         "interactions": 3.0
       },
       "solve_ticks": 97
     },
     {
-      "file": "keydoor_gauntlet_1006669912_m382779235.json",
+      "file": "collect_rush_192129793_m632397307.json",
       "cell": [
-        1,
-        2,
-        0,
-        1,
-        2,
-        1
-      ],
-      "descriptors": {
-        "solve_ticks": 68.0,
-        "chain_depth": 2.0,
-        "threat_density": 0.0,
-        "hazard_coverage": 0.01098901098901099,
-        "open_ratio": 0.9340659340659341,
-        "interactions": 3.0
-      },
-      "solve_ticks": 68
-    },
-    {
-      "file": "keydoor_gauntlet_785163678_m129352687_m353228285.json",
-      "cell": [
-        2,
         3,
         1,
-        0,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 131.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.78125,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 131
-    },
-    {
-      "file": "keydoor_gauntlet_785163678_m129352687_m936127976.json",
-      "cell": [
-        2,
-        3,
-        2,
+        1,
         0,
         2,
         2
       ],
       "descriptors": {
-        "solve_ticks": 127.0,
-        "chain_depth": 4.0,
-        "threat_density": 1.5625,
-        "hazard_coverage": 0.0,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 5.0
-      },
-      "solve_ticks": 127
-    },
-    {
-      "file": "dodge_room_682761077_m720606724.json",
-      "cell": [
-        2,
-        0,
-        1,
-        1,
-        2,
-        0
-      ],
-      "descriptors": {
-        "solve_ticks": 138.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.91324200913242,
-        "hazard_coverage": 0.013333333333333334,
-        "open_ratio": 1.0,
-        "interactions": 1.0
-      },
-      "solve_ticks": 138
-    },
-    {
-      "file": "dodge_room_682761077_m279502949.json",
-      "cell": [
-        2,
-        0,
-        0,
-        0,
-        2,
-        0
-      ],
-      "descriptors": {
-        "solve_ticks": 138.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.45662100456621,
-        "hazard_coverage": 0.0,
-        "open_ratio": 1.0,
-        "interactions": 1.0
-      },
-      "solve_ticks": 138
-    },
-    {
-      "file": "arena_914669162_m1005357595_m620931084.json",
-      "cell": [
-        2,
-        0,
-        0,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 120.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.36363636363636365,
+        "solve_ticks": 166.0,
+        "chain_depth": 1.0,
+        "threat_density": 0.6060606060606061,
         "hazard_coverage": 0.0,
         "open_ratio": 1.0,
         "interactions": 4.0
       },
-      "solve_ticks": 120
-    },
-    {
-      "file": "keydoor_gauntlet_298392010_m290641404_m567750832_m896726608_m165394850.json",
-      "cell": [
-        2,
-        3,
-        1,
-        1,
-        2,
-        3
-      ],
-      "descriptors": {
-        "solve_ticks": 217.0,
-        "chain_depth": 4.0,
-        "threat_density": 0.78125,
-        "hazard_coverage": 0.02857142857142857,
-        "open_ratio": 0.9142857142857143,
-        "interactions": 6.0
-      },
-      "solve_ticks": 217
-    },
-    {
-      "file": "hazard_corridor_320300157_m866163363_m299229991_m235694911_m450521593.json",
-      "cell": [
-        2,
-        0,
-        2,
-        3,
-        2,
-        1
-      ],
-      "descriptors": {
-        "solve_ticks": 169.0,
-        "chain_depth": 0.0,
-        "threat_density": 1.7391304347826086,
-        "hazard_coverage": 0.16521739130434782,
-        "open_ratio": 1.0,
-        "interactions": 2.0
-      },
-      "solve_ticks": 169
-    },
-    {
-      "file": "arena_914669162_m1005357595_m620931084_m840429766.json",
-      "cell": [
-        1,
-        0,
-        0,
-        0,
-        2,
-        2
-      ],
-      "descriptors": {
-        "solve_ticks": 119.0,
-        "chain_depth": 0.0,
-        "threat_density": 0.36363636363636365,
-        "hazard_coverage": 0.006920415224913495,
-        "open_ratio": 1.0,
-        "interactions": 4.0
-      },
-      "solve_ticks": 119
+      "solve_ticks": 166
     }
   ]
 }

@@ -35,8 +35,12 @@ class EpisodeResult:
 
 def run_episode(spec: EnvironmentSpec, policy: Policy,
                 max_ticks: int = DEFAULT_MAX_TICKS,
-                on_tick: Callable[[int, World, Action, ObjectiveTracker], None] | None = None,
+                on_tick: Callable[..., None] | None = None,
                 render_frames: bool = True) -> EpisodeResult:
+    """on_tick(tick, world, action, tracker, frame) fires after each step.
+    `frame` is the pre-action frame the policy chose `action` from — saving
+    (frame, action) pairs from here yields correctly aligned training data.
+    `world`/`tracker` reflect the state after the action (reward labels)."""
     world = spec.build_world()
     objectives = spec.build_objectives()
     tracker = ObjectiveTracker(objectives)
@@ -62,7 +66,7 @@ def run_episode(spec: EnvironmentSpec, policy: Policy,
         tracker.update(world.snapshot())
 
         if on_tick is not None:
-            on_tick(tick, world, action, tracker)
+            on_tick(tick, world, action, tracker, frame)
 
         if tracker.is_terminal() or tracker.is_complete():
             break

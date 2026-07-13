@@ -1,0 +1,28 @@
+{
+  "prompt": "procedural dodge_room",
+  "seed": 645729135,
+  "policy": "scripted",
+  "success": true,
+  "steps": 158,
+  "total_reward": 3.0,
+  "objectives_fired_at": {
+    "no_hazard_contact": 0,
+    "has_gem_0": 144,
+    "reached_goal": 158
+  },
+  "wall_time_s": 0.23,
+  "fps": 20,
+  "frame_shape": [
+    256,
+    256,
+    3
+  ],
+  "action_order": [
+    "forward",
+    "backward",
+    "left",
+    "right",
+    "mouse_dx",
+    "mouse_dy"
+  ]
+}
