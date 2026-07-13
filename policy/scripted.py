@@ -23,16 +23,21 @@ from engine.world import GOAL_ZONE, HAZARD, World
 from .base import Policy
 
 HAZARD_COST = 25.0     # crossing a hazard tile is a last resort
+GOAL_COST = 50.0       # goal tiles are terminal — never cross one by accident
 MAX_TURN = 0.5         # max |mouse_dx| per step (radians) — bounded like a real controller
-FACING_TOLERANCE = 0.7 # move forward only when roughly facing the waypoint
+FACING_TOLERANCE = 1.0 # keep moving while correcting course: an oracle that
+                       # stops to turn in place is a stationary target for
+                       # aimed projectiles
 
 
 class ScriptedPolicy(Policy):
     def __init__(self):
         self._path: list[tuple[int, int]] = []
+        self._dodge_target: str | None = None
 
     def reset(self) -> None:
         self._path = []
+        self._dodge_target = None
 
     def act(self, frame: np.ndarray, info: dict | None = None) -> Action:
         world: World | None = (info or {}).get("world")
@@ -43,11 +48,92 @@ class ScriptedPolicy(Policy):
         if target is None:
             return NOOP  # nothing left to do
 
+        dodge = self._dodge_projectiles(world)
+        if dodge is not None:
+            return dodge
+
         self._path = astar(world, world.player.pos, target)
         if not self._path:
             return NOOP  # unreachable — the validator reads this as unsolvable
 
         return self._steer_along(world)
+
+    # ------------------------------------------------------------ dodging ----
+
+    def _dodge_projectiles(self, world: World) -> Action | None:
+        """Sidestep incoming projectiles. Without this the oracle cannot
+        certify projectile-dodging rooms at all — it would walk straight
+        through fire and the validator would reject the whole genre."""
+        player = world.player
+        px, py = player.pos
+
+        def geometry(e):
+            """(t_closest_approach, miss_vector) for a projectile, player static."""
+            vx, vy = e.vel
+            v2 = vx * vx + vy * vy
+            if v2 < 1e-9:
+                return None
+            rx, ry = px - e.pos[0], py - e.pos[1]
+            t_star = (rx * vx + ry * vy) / v2
+            cx = e.pos[0] + vx * t_star - px
+            cy = e.pos[1] + vy * t_star - py
+            return t_star, cx, cy
+
+        # Hysteresis: once a dodge engages, stay committed to that projectile
+        # until it is past or comfortably missing. Disengaging the moment the
+        # miss distance clears the engage threshold lets goal-seeking steer
+        # straight back into the projectile's path (observed failure mode).
+        committed = world.entities.get(self._dodge_target) if self._dodge_target else None
+        if committed is not None and committed.alive:
+            g = geometry(committed)
+            if g is not None and g[0] > 0.0 and math.hypot(g[1], g[2]) < 1.2:
+                threat = (committed.vel[0], committed.vel[1], g[1], g[2])
+                return self._dodge_action(world, player, threat)
+        self._dodge_target = None
+
+        threat = None
+        threat_id = None
+        threat_t = 0.7  # only engage on genuinely imminent impacts, otherwise
+                        # continuous fire keeps the oracle dodging forever
+        for e in world.entities.values():
+            if not e.alive or e.type != "projectile":
+                continue
+            g = geometry(e)
+            if g is None:
+                continue
+            t_star, cx, cy = g
+            if not 0.0 < t_star < threat_t:
+                continue
+            if math.hypot(cx, cy) > 0.7:
+                continue  # will miss
+            threat, threat_id, threat_t = (e.vel[0], e.vel[1], cx, cy), e.id, t_star
+
+        if threat is None:
+            return None
+        self._dodge_target = threat_id
+        return self._dodge_action(world, player, threat)
+
+    def _dodge_action(self, world: World, player, threat) -> Action:
+        px, py = player.pos
+        vx, vy, cx, cy = threat
+        # dodge perpendicular to the projectile's velocity, away from the
+        # approach point (i.e. increase the miss distance)
+        perp = (-vy, vx)
+        if perp[0] * -cx + perp[1] * -cy < 0:
+            perp = (vy, -vx)
+        norm = math.hypot(*perp)
+        dir_x, dir_y = perp[0] / norm, perp[1] / norm
+        # dodging into a wall is standing still: flip if the way is blocked
+        if world.is_solid(int(px + dir_x * 0.8), int(py + dir_y * 0.8)):
+            dir_x, dir_y = -dir_x, -dir_y
+        h = player.props["heading"]
+        # world direction -> heading-relative components (see physics.py)
+        fwd = dir_x * math.cos(h) + dir_y * math.sin(h)
+        right = -dir_x * math.sin(h) + dir_y * math.cos(h)
+        return Action(forward=1.0 if fwd > 0.35 else 0.0,
+                      backward=1.0 if fwd < -0.35 else 0.0,
+                      right=1.0 if right > 0.35 else 0.0,
+                      left=1.0 if right < -0.35 else 0.0)
 
     # ------------------------------------------------------------ targets ----
 
@@ -148,8 +234,11 @@ def astar(world: World, start: tuple[float, float],
             if nxt == goal_t and not passable(nxt) and nxt not in blocked_doors:
                 continue
             step_cost = 1.0
-            if world.tile_at(nxt[0] + 0.5, nxt[1] + 0.5) == HAZARD:
+            tile = world.tile_at(nxt[0] + 0.5, nxt[1] + 0.5)
+            if tile == HAZARD:
                 step_cost += HAZARD_COST
+            if tile == GOAL_ZONE and nxt != goal_t:
+                step_cost += GOAL_COST  # stepping on the goal ends the episode
             new_cost = cost[current] + step_cost
             if nxt not in cost or new_cost < cost[nxt]:
                 cost[nxt] = new_cost
