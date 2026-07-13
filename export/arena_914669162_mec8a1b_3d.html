@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>EnvironmentSpec 3D export</title>
+<style>body { margin: 0; background: #181a22; } #note { position: fixed;
+top: 10px; left: 10px; color: #ccc; font: 13px monospace; max-width: 46em; }</style>
+</head>
+<body>
+<div id="note"></div>
+<script type="importmap">{ "imports": { "three":
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+const S = {"width": 19, "height": 19, "boxes": [{"x": 0.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 1.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 2.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 3.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 4.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 5.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 6.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 7.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 8.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 9.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 10.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 11.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 12.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 13.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 14.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 15.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 16.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 17.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 0.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 1.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 1.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 2.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 2.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 3.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 3.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 4.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 4.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 5.5, "h": 1.0, "color": "#9696a8"}, {"x": 4.5, "z": 5.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 5.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 6.5, "h": 1.0, "color": "#9696a8"}, {"x": 10.5, "z": 6.5, "h": 0.5, "color": "#8c7850"}, {"x": 11.5, "z": 6.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 6.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 7.5, "h": 1.0, "color": "#9696a8"}, {"x": 10.5, "z": 7.5, "h": 0.5, "color": "#8c7850"}, {"x": 11.5, "z": 7.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 7.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 8.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 8.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 9.5, "h": 1.0, "color": "#9696a8"}, {"x": 5.5, "z": 9.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 9.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 10.5, "h": 1.0, "color": "#9696a8"}, {"x": 5.5, "z": 10.5, "h": 0.5, "color": "#8c7850"}, {"x": 6.5, "z": 10.5, "h": 0.5, "color": "#8c7850"}, {"x": 12.5, "z": 10.5, "h": 0.5, "color": "#8c7850"}, {"x": 13.5, "z": 10.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 10.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 11.5, "h": 1.0, "color": "#9696a8"}, {"x": 5.5, "z": 11.5, "h": 0.5, "color": "#8c7850"}, {"x": 6.5, "z": 11.5, "h": 0.5, "color": "#8c7850"}, {"x": 12.5, "z": 11.5, "h": 0.5, "color": "#8c7850"}, {"x": 13.5, "z": 11.5, "h": 0.5, "color": "#8c7850"}, {"x": 18.5, "z": 11.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 12.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 12.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 13.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 13.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 14.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 14.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 15.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 15.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 16.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 16.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 17.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 17.5, "h": 1.0, "color": "#9696a8"}, {"x": 0.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 1.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 2.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 3.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 4.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 5.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 6.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 7.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 8.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 9.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 10.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 11.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 12.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 13.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 14.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 15.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 16.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 17.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}, {"x": 18.5, "z": 18.5, "h": 1.0, "color": "#9696a8"}], "floors": [{"x": 13.5, "z": 14.5, "color": "#37b469"}], "entities": [{"id": "gem_0", "type": "pickup", "pos": [8.5, 10.5]}, {"id": "gem_1", "type": "pickup", "pos": [3.5, 8.5]}, {"id": "enemy_0", "type": "enemy_patrol", "pos": [8.5, 15.5], "props": {"waypoints": [[8.5, 15.5], [3.5, 12.5]], "speed": 2.1399131657151544}}, {"id": "enemy_1", "type": "enemy_patrol", "pos": [16.5, 11.5], "props": {"waypoints": [[16.5, 11.5], [13.5, 9.5]], "speed": 2.1399131657151544}}, {"id": "gem_2", "type": "pickup", "pos": [13.5, 16.5]}], "camera": {"x": 3.5, "z": 5.5, "heading": 1.1780972450961724}, "name": "arena_914669162_mec8a1b", "prompt": "procedural arena"};
+document.getElementById('note').textContent =
+  S.name + ' — "' + S.prompt + '" — first-person camera at the player spawn. ' +
+  'Deliberately un-navigated: navigating it requires a vision policy ' +
+  '(policy/gi_policy.py).';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x181a22);
+scene.fog = new THREE.Fog(0x181a22, 4, 30);
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(S.camera.x, 0.5, S.camera.z);
+camera.lookAt(S.camera.x + Math.cos(S.camera.heading), 0.5,
+              S.camera.z + Math.sin(S.camera.heading));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+sun.position.set(S.width / 2, 10, S.height / 2);
+scene.add(sun);
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(S.width, S.height),
+  new THREE.MeshLambertMaterial({ color: 0x34343c }));
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(S.width / 2, 0, S.height / 2);
+scene.add(floor);
+
+for (const b of S.boxes) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, b.h, 1),
+    new THREE.MeshLambertMaterial({ color: b.color }));
+  mesh.position.set(b.x, b.h / 2, b.z);
+  scene.add(mesh);
+}
+for (const f of S.floors) {
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshLambertMaterial({ color: f.color }));
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(f.x, 0.02, f.z);
+  scene.add(mesh);
+}
+const entityStyle = {
+  pickup:       { color: 0xffd23c, geo: () => new THREE.OctahedronGeometry(0.25) },
+  key:          { color: 0xfffa8c, geo: () => new THREE.OctahedronGeometry(0.22) },
+  door:         { color: 0xaa732d, geo: () => new THREE.BoxGeometry(0.9, 1, 0.25) },
+  enemy_patrol: { color: 0xeb5a3c, geo: () => new THREE.ConeGeometry(0.3, 0.8, 12) },
+  hazard_zone:  { color: 0xc83c3c, geo: () => new THREE.CylinderGeometry(0.6, 0.6, 0.05, 16) },
+};
+for (const e of S.entities) {
+  const style = entityStyle[e.type];
+  if (!style) continue;
+  const mesh = new THREE.Mesh(style.geo(),
+    new THREE.MeshLambertMaterial({ color: style.color }));
+  mesh.position.set(e.pos[0], 0.4, e.pos[1]);
+  scene.add(mesh);
+}
+renderer.render(scene, camera);
+</script>
+</body>
+</html>

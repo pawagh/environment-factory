@@ -44,24 +44,53 @@ ENTITY_COLORS_3D = {
 def export_scene(spec: EnvironmentSpec, out_dir: str | Path = "export") -> Path:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    heading = best_heading(spec)   # face open space, not the nearest wall
     html_path = out_dir / f"{spec.name}_3d.html"
-    html_path.write_text(_threejs_html(spec))
+    html_path.write_text(_threejs_html(spec, heading))
     png_path = out_dir / "preview_3d.png"
-    Image.fromarray(render_first_person(spec)).save(png_path)
+    Image.fromarray(render_first_person(spec, heading=heading)).save(png_path)
     return html_path
+
+
+def best_heading(spec: EnvironmentSpec, samples: int = 16) -> float:
+    """Camera orientation with the longest mean view — spawning face-first
+    into a cover block makes a useless preview."""
+    grid = np.asarray(spec.grid)
+    h, w = grid.shape
+    player = next(e for e in spec.entities if e["type"] == "player")
+    px, py = float(player["pos"][0]), float(player["pos"][1])
+
+    def solid(tx: int, ty: int) -> int:
+        if not (0 <= ty < h and 0 <= tx < w):
+            return 1
+        return 1 if int(grid[ty, tx]) in (WALL, COVER) else 0
+
+    best, best_score = 0.0, -1.0
+    for i in range(samples):
+        heading = 2 * math.pi * i / samples
+        score = 0.0
+        for offset in np.linspace(-0.5, 0.5, 7):
+            dist, _, _ = _dda(px, py, math.cos(heading + offset),
+                              math.sin(heading + offset), solid, max_dist=14.0)
+            score += min(dist, 14.0)
+        if score > best_score:
+            best, best_score = heading, score
+    return best
 
 
 # ------------------------------------------------------- software raycast ----
 
 def render_first_person(spec: EnvironmentSpec, width: int = 640,
-                        height: int = 400, fov: float = math.radians(70)) -> np.ndarray:
+                        height: int = 400, fov: float = math.radians(70),
+                        heading: float | None = None) -> np.ndarray:
     """First-person frame from the player spawn — classic grid raycast (DDA)
     with floor casting, plus billboard sprites for entities."""
     grid = np.asarray(spec.grid)
     h, w = grid.shape
     player = next(e for e in spec.entities if e["type"] == "player")
     px, py = float(player["pos"][0]), float(player["pos"][1])
-    heading = float(player.get("props", {}).get("heading", 0.0))
+    if heading is None:
+        heading = float(player.get("props", {}).get("heading", 0.0))
     eye = 0.5  # eye height in tile units; walls are 1 tile tall
 
     doors = {(int(e["pos"][0]), int(e["pos"][1])): e
@@ -191,7 +220,7 @@ def _draw_billboard(img, depth, entity, px, py, heading, fov, width, height,
 
 # ------------------------------------------------------------ three.js -----
 
-def _threejs_html(spec: EnvironmentSpec) -> str:
+def _threejs_html(spec: EnvironmentSpec, heading: float | None = None) -> str:
     grid = np.asarray(spec.grid)
     h, w = grid.shape
     boxes, floors = [], []
@@ -210,7 +239,8 @@ def _threejs_html(spec: EnvironmentSpec) -> str:
                 floors.append({"x": tx + 0.5, "z": ty + 0.5, "color": "#37b469"})
 
     player = next(e for e in spec.entities if e["type"] == "player")
-    heading = float(player.get("props", {}).get("heading", 0.0))
+    if heading is None:
+        heading = float(player.get("props", {}).get("heading", 0.0))
     entities = [e for e in spec.entities if e["type"] != "player"]
 
     scene = {"width": w, "height": h, "boxes": boxes, "floors": floors,
