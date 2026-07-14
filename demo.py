@@ -29,6 +29,10 @@ import time
 
 import numpy as np
 
+from harness import load_dotenv
+
+load_dotenv()  # so `cp .env.example .env` + editing the key just works
+
 from engine import physics
 from engine.objectives import ObjectiveTracker
 from engine.renderer import render_ascii, render_pygame, render_rgb
@@ -55,9 +59,10 @@ class Session:
     """One live environment + policy episode, mutable via refinement."""
 
     def __init__(self, prompt: str, policy_name: str,
-                 cache_dir: str = "examples"):
+                 cache_dir: str = "examples", model: str | None = None):
         self.pipeline = GenerationPipeline(cache_dir=cache_dir)
         self.policy_name = policy_name
+        self.model = model
         self.status = ""
         self.spec, report = self.pipeline.generate(prompt)
         if report.source == "procedural_fallback":
@@ -68,7 +73,7 @@ class Session:
     def _make_policy(self, name: str):
         if name == "llm" and os.environ.get("ANTHROPIC_API_KEY"):
             from policy.llm_policy import LLMPolicy
-            return LLMPolicy()
+            return LLMPolicy(**({"model": self.model} if self.model else {}))
         if name == "llm":
             self.status = "no ANTHROPIC_API_KEY -> scripted A* oracle"
         from policy.scripted import ScriptedPolicy
@@ -269,7 +274,7 @@ def run_live(args) -> None:
     fonts = (_font(pygame, 15), _font(pygame, 13), _font(pygame, 17))
     clock = pygame.time.Clock()
 
-    session = Session(args.prompt, args.policy)
+    session = Session(args.prompt, args.policy, model=args.model)
     actions: queue.Queue = queue.Queue(maxsize=1)
     want_action = threading.Event()
     stop = threading.Event()
@@ -361,7 +366,7 @@ def run_capture(args) -> None:
     screen = pygame.Surface(SIZE)
     fonts = (_font(pygame, 15), _font(pygame, 13), _font(pygame, 17))
 
-    session = Session(args.prompt, args.policy)
+    session = Session(args.prompt, args.policy, model=args.model)
     frames: list[Image.Image] = []
     refinements = {40: "make it harder", 110: "add a patrolling enemy"}
     step = 0
@@ -389,6 +394,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", default=DEFAULT_PROMPT)
     parser.add_argument("--policy", default="llm", choices=["llm", "scripted"])
+    parser.add_argument("--model", default=None,
+                        help="LLM policy model override (default claude-sonnet-4-6)")
     parser.add_argument("--capture", default=None,
                         help="record the demo panel to this GIF, headless")
     parser.add_argument("--capture-ticks", type=int, default=180)

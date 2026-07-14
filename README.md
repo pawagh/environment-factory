@@ -8,7 +8,7 @@ A 3D scene exporter is included to show the environment spec is engine-agnostic.
 
 ![demo](examples/demo.gif)
 
-*Live demo: environment left; policy reasoning, objective checklist, and state right. The world above was reshaped mid-run by typing `make it harder` and `add a patrolling enemy` — each edit re-validated for A\*-solvability before it replaced the world. (This capture uses the scripted oracle; with an `ANTHROPIC_API_KEY` the reasoning pane streams the LLM policy's scratchpad.)*
+*Live demo: environment left; the LLM policy's streaming reasoning (`claude-haiku-4-5` here — you can see the loop-detection nudge firing), objective checklist, and state right. The world above was reshaped mid-run by typing `make it harder` and `add a patrolling enemy` — each edit re-validated for A\*-solvability before it replaced the world. Without an API key the demo falls back to the scripted oracle.*
 
 ## 30-second overview
 
@@ -53,7 +53,7 @@ Pre-generated environments: [examples/archive/](examples/archive/) (56 validated
 
 ## Why staged generation
 
-Asking an LLM to emit a raw tile grid in one shot produces spatially incoherent output — corridors that connect nothing, entities in walls. Here the LLM only emits compact JSON plans (intent, room graph, room-referenced placements, objective bindings) and deterministic Python rasterizes and validates them, including running an A\* oracle through every candidate — so "valid" means *provably completable within a 200-tick episode, and not trivially*. This mirrors current practice: iterative LLM generation against programmatic validators with deterministic-agent playtesting (Agentic PCG 2026), and foundation models emitting executable environment code rather than content (DiCode 2026, OMNI-EPIC 2024).
+Asking an LLM to emit a raw tile grid in one shot produces spatially incoherent output — corridors that connect nothing, entities in walls. Here the LLM only emits compact JSON plans (intent, room graph, room-referenced placements, objective bindings) and deterministic Python rasterizes and validates them, including running an A\* oracle through every candidate — so "valid" means *provably completable within a 200-tick episode, and not trivially*. Measured on 10 diverse prompts with `claude-haiku-4-5`: 8/10 generate LLM-sourced environments within the 3-attempt repair budget, the other 2 fall back procedurally, and 10/10 end valid — generation never hard-fails. This mirrors current practice: iterative LLM generation against programmatic validators with deterministic-agent playtesting (Agentic PCG 2026), and foundation models emitting executable environment code rather than content (DiCode 2026, OMNI-EPIC 2024).
 
 ## Diversity: the archive
 

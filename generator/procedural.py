@@ -108,11 +108,18 @@ def _has_auto_budget(objectives: list[dict]) -> bool:
 
 
 def _strip_timers(objectives: list[dict]) -> list[dict]:
+    """Unwrap "auto"-budget timers anywhere in the tree — the LLM
+    legitimately nests before_tick inside sequences."""
     out = []
     for o in objectives:
         if o.get("type") == "before_tick" and o.get("tick") == "auto":
-            out.append(o["objective"])
+            out.extend(_strip_timers([o["objective"]]))
         else:
+            o = dict(o)
+            if "objectives" in o:
+                o["objectives"] = _strip_timers(o["objectives"])
+            if "objective" in o:
+                o["objective"] = _strip_timers([o["objective"]])[0]
             out.append(o)
     return out
 
@@ -123,6 +130,10 @@ def _fill_auto_budget(objectives: list[dict], budget: int) -> list[dict]:
         o = dict(o)
         if o.get("tick") == "auto":
             o["tick"] = budget
+        if "objectives" in o:
+            o["objectives"] = _fill_auto_budget(o["objectives"], budget)
+        if "objective" in o:
+            o["objective"] = _fill_auto_budget([o["objective"]], budget)[0]
         out.append(o)
     return out
 

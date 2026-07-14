@@ -15,6 +15,10 @@ import argparse
 import sys
 from pathlib import Path
 
+from harness import load_dotenv
+
+load_dotenv()  # so `cp .env.example .env` + editing the key just works
+
 
 def _load_spec(ref: str):
     from generator.spec import EnvironmentSpec

@@ -264,3 +264,20 @@ def test_extract_json_variants():
     assert _extract_json('```json\n{"x": "y"}\n```') == {"x": "y"}
     with pytest.raises(ValueError):
         _extract_json("no json here")
+
+
+def test_calibrate_handles_nested_auto_budgets():
+    """LLMs legitimately nest before_tick("auto") inside sequences; the
+    calibrator must resolve them at any depth (regression: int('auto'))."""
+    from generator.procedural import calibrate_time_budgets
+    spec = generate_procedural(seed=3, theme="arena", difficulty=0.3)
+    spec.objectives = [
+        {"type": "sequence", "id": "chain", "objectives": [
+            {"type": "before_tick", "tick": "auto",
+             "objective": {"type": "has_item", "item_id": "gem_0"}},
+        ]},
+        {"type": "reached_goal"},
+    ]
+    out = calibrate_time_budgets(spec, 0.5)
+    nested = out.objectives[0]["objectives"][0]
+    assert isinstance(nested["tick"], int) and nested["tick"] > 0
