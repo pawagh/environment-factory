@@ -2,11 +2,11 @@
 
 These are the axes of the MAP-Elites archive (Mouret & Clune 2015). Two
 environments are "different" if they land in different cells of descriptor
-space — that is the working definition of diversity here, and coverage of
+space; that is the working definition of diversity here, and coverage of
 this space is the metric that separates "many environments" from "diverse
 environments".
 
-All descriptors are computed from the spec and one oracle run — no API
+All descriptors are computed from the spec and one oracle run: no API
 calls, no pixels.
 """
 

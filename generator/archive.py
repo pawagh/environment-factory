@@ -1,9 +1,9 @@
 """Archive-based generation: MAP-Elites over behavioral descriptors.
 
-The archive is what makes "infinite" mean "diverse, not just many"
+The archive is what turns "infinite" into "varied"
 (Mouret & Clune 2015; still the standard dedup/coverage machinery in
 2025-26 QD systems). A spec earns a place only if it lands in an empty
-cell of descriptor space — near-duplicates are structurally impossible
+cell of descriptor space, near-duplicates are structurally impossible
 to accumulate.
 
 Filling strategy (zero API cost):
@@ -11,12 +11,12 @@ Filling strategy (zero API cost):
   2. ACCEL-style: mutate existing elites (variation.py) and keep mutants
      that discover new cells.
 Elites also serve as few-shot context for LLM generation (In-context QD,
-arXiv 2404.15794) — see pipeline.py.
+arXiv 2404.15794), see pipeline.py.
 
 Quality note: classic MAP-Elites keeps the *fittest* spec per cell. For a
 training-data factory every validated environment is equally useful, so
-this archive is first-valid-in-wins — coverage is the objective, validity
-is the bar. That choice is deliberate and documented.
+this archive is first-valid-in-wins: coverage is the objective and
+validity is the bar. That choice is deliberate and documented.
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ class Archive:
         return list(self.cells.values())
 
     def nearest_elites(self, target: dict[str, float], k: int = 3) -> list[ArchiveEntry]:
-        """Elites closest to a descriptor target — few-shot context for the
+        """Elites closest to a descriptor target, few-shot context for the
         LLM pipeline (In-context QD)."""
         def norm_dist(e: ArchiveEntry) -> float:
             d = 0.0
@@ -121,8 +121,8 @@ class Archive:
     def curriculum(self, count: int, curve: str = "linear") -> list[EnvironmentSpec]:
         """Select `count` behaviorally distinct specs, ordered by oracle
         difficulty. Selection is coverage-first (one spec per cell, spread
-        across solve-time bins); the curve shapes the ordering, not the
-        sampling — pure difficulty ramps are the wrong generation target
+        across solve-time bins); the curve shapes the ordering while
+        sampling stays coverage-first, pure difficulty ramps are the wrong generation target
         (Rutherford et al. 2024), but a difficulty-ordered *presentation*
         of a diverse set is what a curriculum consumer wants."""
         entries = sorted(self.elites(), key=lambda e: e.solve_ticks)
@@ -171,7 +171,7 @@ class Archive:
 def random_baseline(budget: int, seed: int = 0) -> dict:
     """Same attempt budget, no archive targeting: random theme/difficulty
     seeds only. The coverage delta vs Archive.fill is the number that shows
-    archive-driven generation buys diversity, not just volume."""
+    archive-driven generation buys behavioral spread on top of volume."""
     rng = np.random.default_rng(seed)
     seen_cells: set[tuple[int, ...]] = set()
     for _ in range(budget):

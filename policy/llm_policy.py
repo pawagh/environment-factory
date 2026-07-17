@@ -114,7 +114,7 @@ class LLMPolicy(Policy):
             parts.append(f"(RGB frame for this tick: {info['frame_path']})")
 
         if self.is_stuck():
-            parts.append("NOTE: you appear stuck — the world state is repeating. "
+            parts.append("NOTE: you appear stuck, the world state is repeating. "
                          "Try a different approach (turn around, pick another route).")
 
         parts.append("Next action?")

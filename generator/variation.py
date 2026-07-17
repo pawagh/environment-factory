@@ -1,7 +1,7 @@
 """Mutation operators: the cheap engine of variation.
 
-ACCEL's core move — evolving curricula by editing existing levels rather
-than generating from scratch — is still how bulk variation is produced in
+ACCEL's core move, evolving curricula by editing existing levels rather
+than generating from scratch, is still how bulk variation is produced in
 2025-26 systems. Every mutation here is pure Python on the spec (zero API
 cost); the validator re-certifies each mutant, and the archive decides
 whether it earned a place.
@@ -230,7 +230,7 @@ NAMED_MUTATIONS = {
 def apply_named_mutation(spec: EnvironmentSpec, op_name: str,
                          seed: int) -> EnvironmentSpec:
     """Targeted single edit (demo refinement path). Returns a NEW spec,
-    recalibrated but unvalidated — callers re-validate."""
+    recalibrated but unvalidated, callers re-validate."""
     rng = np.random.default_rng(seed)
     mutated = copy.deepcopy(spec)
     NAMED_MUTATIONS[op_name](mutated, rng)

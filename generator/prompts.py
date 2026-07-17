@@ -1,6 +1,6 @@
 """Prompts for the staged generation pipeline.
 
-One shared system prompt (marked for prompt caching — it is byte-identical
+One shared system prompt (marked for prompt caching; it is byte-identical
 across all stages and all generations) plus small per-stage user messages.
 The LLM only ever emits compact JSON plans; it never emits a tile grid.
 """
@@ -30,18 +30,17 @@ World model:
     {"type": "door_opened", "door_id": <entity id>}
     {"type": "before_tick", "tick": <int or "auto">, "objective": <objective>}
     {"type": "sequence", "id": <str>, "objectives": [<objective>, ...]}
-  "auto" time budgets are calibrated from an oracle dry-run — prefer "auto".
+  "auto" time budgets are calibrated from an oracle dry-run, prefer "auto".
 
-Design values: game-shaped, not maze-shaped — arenas with cover and patrol
-routes, collect-under-time-pressure, hazard gauntlets, projectile dodging,
-key/door gating. An environment should read as a playable moment, with one
+Design values: arenas with cover and patrol routes, collect-under-time-
+pressure, hazard gauntlets, projectile dodging, key/door gating. Skip mazes. An environment should read as a playable moment, with one
 clear challenge and honest counterplay.
 
 Always answer with a single JSON object and nothing else."""
 
 
 def semantic_parse_prompt(user_prompt: str) -> str:
-    return f"""Stage 1 — semantic parse.
+    return f"""Stage 1, semantic parse.
 
 Designer request: "{user_prompt}"
 
@@ -56,7 +55,7 @@ Extract the intent as JSON:
 
 
 def layout_prompt(semantic: dict, elite_context: str) -> str:
-    return f"""Stage 2 — layout plan.
+    return f"""Stage 2, layout plan.
 
 Parsed intent:
 {json.dumps(semantic, indent=1)}
@@ -74,7 +73,7 @@ room is correct for arena/dodge themes."""
 
 
 def placement_prompt(semantic: dict, layout: dict) -> str:
-    return f"""Stage 3 — entity placement.
+    return f"""Stage 3, entity placement.
 
 Layout (already rasterized by code):
 {json.dumps({k: layout[k] for k in ("width", "height", "rooms", "corridors")}, indent=1)}
@@ -82,7 +81,7 @@ Layout (already rasterized by code):
 Parsed intent:
 {json.dumps(semantic, indent=1)}
 
-Place entities by ROOM REFERENCE as JSON — code resolves exact coordinates
+Place entities by ROOM REFERENCE as JSON, code resolves exact coordinates
 and rejects overlaps:
 {{
   "placements": [
@@ -101,7 +100,7 @@ mentions reaching/escaping/finishing."""
 
 
 def objective_prompt(semantic: dict, entity_ids: list[str], has_goal: bool) -> str:
-    return f"""Stage 4 — objective binding.
+    return f"""Stage 4, objective binding.
 
 Goals from the designer: {json.dumps(semantic.get("goals", []))}
 Constraints: {json.dumps(semantic.get("constraints", []))}
@@ -121,7 +120,7 @@ def repair_context(attempt: int, errors: list[str]) -> str:
     return f"""
 PREVIOUS ATTEMPT {attempt} FAILED VALIDATION:
 {json.dumps(errors, indent=1)}
-Fix these specific problems. Adjust the plan minimally — do not start over.
+Fix these specific problems. Adjust the plan minimally, do not start over.
 """
 
 

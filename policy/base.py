@@ -1,4 +1,4 @@
-"""Policy interface — matches General Intuition's internal policy signature."""
+"""Policy interface, matches General Intuition's internal policy signature."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ class Policy(ABC):
 
     `info` is an optional side-channel of privileged/auxiliary data (ASCII
     observation, objective progress, the live world for oracle policies). A
-    pure vision policy ignores it — the frame alone must be sufficient.
+    pure vision policy ignores it; the frame alone must be sufficient.
     """
 
     @abstractmethod

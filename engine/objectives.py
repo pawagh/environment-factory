@@ -1,11 +1,11 @@
 """Objectives: composable Python callables over world snapshots.
 
 This is the ground-truth reward signal. Every check is exact code over
-state — never a VLM judgment on pixels. The ObjectiveTracker evaluates all
+state, never a VLM judgment on pixels. The ObjectiveTracker evaluates all
 objectives every tick and records the tick each fired, which is exactly the
 per-tick label a pixel-based reward model trains against.
 
-Semantics: achievement objectives (has_item, reached_goal, ...) latch — once
+Semantics: achievement objectives (has_item, reached_goal, ...) latch, once
 true, they stay achieved. Invariant objectives (no_hazard_contact) do not
 latch; they hold until violated and can only be finally judged at episode
 end. The `latch` flag on Objective encodes this.
@@ -163,7 +163,7 @@ class ObjectiveTracker:
         return all(self.progress().values())
 
     def is_terminal(self) -> bool:
-        """A terminal objective has fired — episode should end."""
+        """A terminal objective has fired, episode should end."""
         return any(self._status.get(o.id, False)
                    for o in self.objectives if o.terminal)
 

@@ -52,7 +52,7 @@ BACKDROP = (18, 18, 22)  # letterbox color outside the map
 
 
 def render_rgb(world: World, size: int = FRAME_SIZE) -> np.ndarray:
-    """Render the world as (size, size, 3) uint8 — the vision-policy input.
+    """Render the world as (size, size, 3) uint8: the vision-policy input.
     Non-square maps are centered (letterboxed) so the map always sits in the
     middle of the frame at a uniform tile scale."""
     img = Image.new("RGB", (size, size), BACKDROP)

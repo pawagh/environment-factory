@@ -1,7 +1,7 @@
 """Trajectory recorder: every episode becomes action-labeled training data.
 
 runs/<env_name>_<timestamp>/
-├── frames/0000.png ...          # 256x256 RGB — exactly what a vision policy sees
+├── frames/0000.png ...          # 256x256 RGB, exactly what a vision policy sees
 ├── actions.jsonl                # {"tick": 0, "action": [1,0,0,0,0.05,0.0]}
 ├── rewards.jsonl                # {"tick": 0, "objectives": {...}, "reward": 0.0}
 ├── spec.json                    # the EnvironmentSpec that generated the episode
@@ -75,7 +75,7 @@ def record_episode(spec: EnvironmentSpec, policy: Policy,
     result = run_episode(spec, policy, max_ticks=max_ticks, on_tick=on_tick)
     wall_time = time.time() - start
     if last_world:
-        # close the replay on the final settled state (gif only — frames/
+        # close the replay on the final settled state (gif only, frames/
         # stays exactly 1:1 with actions.jsonl)
         frames.append(Image.fromarray(render_rgb(last_world[0])))
 

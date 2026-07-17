@@ -4,7 +4,7 @@ This dataclass exactly mirrors General Intuition's internal action space:
     move_forward, move_backward, move_left, move_right, mouse_dx, mouse_dy
 
 In this 2D top-down engine, `mouse_dx` rotates the player's facing direction
-(radians per step) and `mouse_dy` is accepted and ignored — it is kept so a
+(radians per step) and `mouse_dy` is accepted and ignored; it is kept so a
 policy emitting the full six-DOF tuple plugs in without an adapter layer.
 """
 

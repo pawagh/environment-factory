@@ -1,14 +1,14 @@
 """3D export: the same EnvironmentSpec, extruded.
 
 Two artifacts per spec:
-- <name>_3d.html — a three.js scene (walls extruded, entities as primitives,
+- <name>_3d.html: a three.js scene (walls extruded, entities as primitives,
   first-person camera at the player spawn). Open it in a browser.
-- preview_3d.png — a first-person frame rendered HERE, by a small software
+- preview_3d.png: a first-person frame rendered locally by a small software
   raycaster, so the repo carries the exact view a vision policy would
   observe without needing a browser.
 
 The scene is deliberately un-navigated. Navigating it requires a vision
-policy — which is precisely the GeneralIntuitionPolicy socket in
+policy, which is precisely the GeneralIntuitionPolicy socket in
 policy/gi_policy.py. This module proves the spec is engine-agnostic; it
 does not pretend to be a 3D engine.
 """
@@ -44,7 +44,7 @@ ENTITY_COLORS_3D = {
 def export_scene(spec: EnvironmentSpec, out_dir: str | Path = "export") -> Path:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    heading = best_heading(spec)   # face open space, not the nearest wall
+    heading = best_heading(spec)   # face open space instead of the nearest wall
     html_path = out_dir / f"{spec.name}_3d.html"
     html_path.write_text(_threejs_html(spec, heading))
     png_path = out_dir / "preview_3d.png"
@@ -53,7 +53,7 @@ def export_scene(spec: EnvironmentSpec, out_dir: str | Path = "export") -> Path:
 
 
 def best_heading(spec: EnvironmentSpec, samples: int = 16) -> float:
-    """Camera orientation with the longest mean view — spawning face-first
+    """Camera orientation with the longest mean view, spawning face-first
     into a cover block makes a useless preview."""
     grid = np.asarray(spec.grid)
     h, w = grid.shape
@@ -83,7 +83,7 @@ def best_heading(spec: EnvironmentSpec, samples: int = 16) -> float:
 def render_first_person(spec: EnvironmentSpec, width: int = 640,
                         height: int = 400, fov: float = math.radians(70),
                         heading: float | None = None) -> np.ndarray:
-    """First-person frame from the player spawn — classic grid raycast (DDA)
+    """First-person frame from the player spawn, classic grid raycast (DDA)
     with floor casting, plus billboard sprites for entities."""
     grid = np.asarray(spec.grid)
     h, w = grid.shape
@@ -268,7 +268,7 @@ top: 10px; left: 10px; color: #ccc; font: 13px monospace; max-width: 46em; }</st
 import * as THREE from 'three';
 const S = __SCENE_JSON__;
 document.getElementById('note').textContent =
-  S.name + ' — "' + S.prompt + '" — first-person camera at the player spawn. ' +
+  S.name + ', "' + S.prompt + '", first-person camera at the player spawn. ' +
   'Deliberately un-navigated: navigating it requires a vision policy ' +
   '(policy/gi_policy.py).';
 

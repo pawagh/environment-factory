@@ -4,7 +4,7 @@
     pure Python) -> [4 entity placement, room-referenced] -> [5 objective
     binding] -> validator (schema + spatial + A* solvability)
 
-Bracketed stages are LLM calls; everything spatial is deterministic code —
+Bracketed stages are LLM calls; everything spatial is deterministic code , 
 the LLM plans, code renders. On validation failure the errors are fed back
 verbatim and the pipeline retries (max 3 attempts), then falls back to the
 procedural generator: generation never hard-fails.
@@ -150,7 +150,7 @@ class GenerationPipeline:
 
     def _procedural_fallback(self, prompt: str, seed: int) -> EnvironmentSpec:
         """Bounded seed search over the procedural generator. The templates
-        validate at ~95% per seed, so 20 tries bounds failure at ~1e-26 —
+        validate at ~95% per seed, so 20 tries bounds failure at ~1e-26 , 
         in practice the first or second seed lands."""
         for i in range(FALLBACK_SEED_TRIES):
             spec = generate_procedural(prompt=prompt, seed=seed + i * 977)
@@ -248,7 +248,7 @@ def _resolve_placements(placements: list[dict], rooms: list[dict],
 
 
 def _corridor_midpoint(room_a: dict | None, room_b: dict | None):
-    """Middle tile of the L-corridor between two room centers — mirrors the
+    """Middle tile of the L-corridor between two room centers, mirrors the
     carve logic in procedural.realize_layout so doors land on corridors."""
     if room_a is None or room_b is None:
         return None

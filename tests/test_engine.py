@@ -1,5 +1,5 @@
-"""Engine tests: collision, triggers, objectives, and — critically for a
-training environment — determinism (same seed + same actions => same state)."""
+"""Engine tests: collision, triggers, objectives, and, critically for a
+training environment, determinism (same seed + same actions => same state)."""
 
 import math
 

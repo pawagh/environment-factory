@@ -1,11 +1,11 @@
-"""Validation gauntlet — every spec passes this before it exists.
+"""Validation gauntlet, every spec passes this before it exists.
 
 Three gates, in cost order:
 1. Schema: types, bounds, id uniqueness, objective vocabulary.
 2. Spatial: no entities inside walls, player not overlapping anything,
    patrol waypoints on floor.
 3. Dynamic: the scripted A* oracle must actually complete the objectives
-   in a headless episode (zero API cost), and must not solve it trivially —
+   in a headless episode (zero API cost), and must not solve it trivially , 
    the difficulty floor. This follows current practice (Agentic PCG 2026):
    static structural checks plus dynamic validation by a deterministic agent.
 
@@ -168,7 +168,7 @@ def _solvability(spec: EnvironmentSpec, min_solve_ticks: int) -> ValidationResul
     """Run the A* oracle headless. Solvable AND non-trivial or rejected.
 
     The difficulty floor follows the UED finding that environments an agent
-    solves instantly carry no learning signal (Rutherford et al. 2024) —
+    solves instantly carry no learning signal (Rutherford et al. 2024) , 
     true learnability selection needs the student's success rate, which is
     the consumer's policy; we export oracle difficulty per spec instead.
     """

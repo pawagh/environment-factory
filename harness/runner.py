@@ -1,6 +1,6 @@
 """Episode runner: drives any Policy through a spec-built world.
 
-One loop for everything — solvability validation (headless, no callbacks),
+One loop for everything: solvability validation (headless, no callbacks),
 trajectory recording (Phase 4 recorder plugs in via on_tick), and the live
 demo (pygame plugs in the same way). The tick order here defines the data
 alignment: the action logged at tick t was chosen from the frame rendered
@@ -38,7 +38,7 @@ def run_episode(spec: EnvironmentSpec, policy: Policy,
                 on_tick: Callable[..., None] | None = None,
                 render_frames: bool = True) -> EpisodeResult:
     """on_tick(tick, world, action, tracker, frame) fires after each step.
-    `frame` is the pre-action frame the policy chose `action` from — saving
+    `frame` is the pre-action frame the policy chose `action` from, saving
     (frame, action) pairs from here yields correctly aligned training data.
     `world`/`tracker` reflect the state after the action (reward labels)."""
     world = spec.build_world()

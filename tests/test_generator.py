@@ -1,5 +1,5 @@
 """Generator tests: procedural templates, validator gates, descriptors,
-mutations, archive coverage, and the LLM pipeline driven by a fake client —
+mutations, archive coverage, and the LLM pipeline driven by a fake client , 
 the whole suite runs with zero API calls."""
 
 import json
@@ -111,7 +111,7 @@ def test_mutation_produces_different_valid_spec():
     child = mutate(spec, seed=99, difficulty_delta=0.15)
     assert child.name != spec.name
     assert child.metadata["parent"] == spec.name
-    # not asserting validity — the validator's job — but shape must hold
+    # shape must hold; validity is the validator's job
     assert any(e["type"] == "player" for e in child.entities)
 
 

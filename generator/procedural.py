@@ -1,7 +1,7 @@
 """Pure-Python procedural generator.
 
 Three jobs:
-1. Fallback when LLM generation fails — the harness never hard-fails.
+1. Fallback when LLM generation fails, so the harness never hard-fails.
 2. Substrate for high-volume, zero-API-cost generation (archive filling,
    batch data production).
 3. Layout realization for the LLM pipeline: the LLM plans rooms and
@@ -10,7 +10,7 @@ Three jobs:
 
 Templates are game-shaped on purpose: arenas with cover and patrols,
 collect-under-pressure, hazard corridors, key/door gauntlets, and
-projectile-dodging rooms — not mazes.
+projectile-dodging rooms. No mazes.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ _THEME_KEYWORDS = {
 
 def infer_theme(prompt: str, rng: np.random.Generator) -> str:
     """Keyword fallback for when the LLM semantic parse is unavailable.
-    Whole-word matching — substring matching classified "cover blocks"
+    Whole-word matching; substring matching once classified "cover blocks"
     as a key/door map via the 'lock' in 'blocks'."""
     import re
     words = set(re.findall(r"[a-z]+", prompt.lower()))
@@ -53,7 +53,7 @@ def infer_theme(prompt: str, rng: np.random.Generator) -> str:
 
 def generate_procedural(prompt: str = "", seed: int = 0, theme: str | None = None,
                         difficulty: float = 0.5) -> EnvironmentSpec:
-    """Generate a validated-shape spec (structure only — the validator still
+    """Generate a validated-shape spec (structure only; the validator still
     runs the A* oracle on it). difficulty in [0, 1] scales threats/pressure."""
     rng = np.random.default_rng(seed)
     difficulty = float(np.clip(difficulty, 0.0, 1.0))
@@ -91,7 +91,7 @@ def calibrate_time_budgets(spec: EnvironmentSpec,
     result = run_episode(relaxed, ScriptedPolicy(), max_ticks=200,
                          render_frames=False)
     if not result.success:
-        budget = 200  # not solvable in-budget — validator will reject anyway
+        budget = 200  # not solvable in-budget, validator will reject anyway
     else:
         slack = 1.8 - 0.5 * difficulty      # 1.8x at easy, 1.3x at hard
         budget = int(result.ticks * slack) + 10
@@ -108,7 +108,7 @@ def _has_auto_budget(objectives: list[dict]) -> bool:
 
 
 def _strip_timers(objectives: list[dict]) -> list[dict]:
-    """Unwrap "auto"-budget timers anywhere in the tree — the LLM
+    """Unwrap "auto"-budget timers anywhere in the tree; the LLM
     legitimately nests before_tick inside sequences."""
     out = []
     for o in objectives:
@@ -145,7 +145,7 @@ def realize_layout(rooms: list[dict], corridors: list[list[str]],
     """Rasterize a room/corridor plan into a tile grid.
 
     rooms: [{"id", "x", "y", "w", "h"}, ...] in tile coordinates.
-    corridors: [[room_id_a, room_id_b], ...] — carved as L-shaped, 1 wide.
+    corridors: [[room_id_a, room_id_b], ...], carved as L-shaped, 1 wide.
     Everything starts as WALL; room interiors and corridors are carved FLOOR.
     """
     grid = np.full((height, width), WALL, dtype=np.int64)
@@ -354,7 +354,7 @@ def _make_keydoor_gauntlet(rng: np.random.Generator, difficulty: float):
 
 
 def _make_dodge_room(rng: np.random.Generator, difficulty: float):
-    """Cross the room to the goal while emplacements fire at you — untouched."""
+    """Cross the room to the goal while emplacements fire at you, untouched."""
     size = int(14 + difficulty * 6)
     grid = open_room(size, size)
 

@@ -1,6 +1,6 @@
 """EnvironmentSpec: the engine-agnostic description of an environment.
 
-A spec is pure data — JSON-serializable both ways. The 2D engine, the 3D
+A spec is pure data and is JSON-serializable both ways. The 2D engine, the 3D
 exporter, the archive, and the recorder all consume the same spec, which is
 what makes the generator engine-agnostic.
 """
@@ -77,7 +77,7 @@ def _default_radius(entity_type: str) -> float:
 
 
 # Objective descriptors are {"type": <factory>, ...args}. This registry is the
-# whole vocabulary the LLM binds goals to — small on purpose, every entry is
+# whole vocabulary the LLM binds goals to, small on purpose, every entry is
 # exactly checkable in code.
 
 def _build_objective(desc: dict) -> Objective:

@@ -1,7 +1,7 @@
 """Scripted A* oracle policy.
 
 This is a *privileged* policy: it reads the live world from `info["world"]`
-instead of pixels. Its job is to prove environments are solvable — it is run
+instead of pixels. Its job is to prove environments are solvable; it is run
 headless by the generator's validator, and it provides a success-rate ceiling
 against which learned policies can be compared.
 
@@ -23,8 +23,8 @@ from engine.world import GOAL_ZONE, HAZARD, World
 from .base import Policy
 
 HAZARD_COST = 25.0     # crossing a hazard tile is a last resort
-GOAL_COST = 50.0       # goal tiles are terminal — never cross one by accident
-MAX_TURN = 0.5         # max |mouse_dx| per step (radians) — bounded like a real controller
+GOAL_COST = 50.0       # goal tiles are terminal, never cross one by accident
+MAX_TURN = 0.5         # max |mouse_dx| per step (radians), bounded like a real controller
 FACING_TOLERANCE = 1.0 # keep moving while correcting course: an oracle that
                        # stops to turn in place is a stationary target for
                        # aimed projectiles
@@ -54,7 +54,7 @@ class ScriptedPolicy(Policy):
 
         self._path = astar(world, world.player.pos, target)
         if not self._path:
-            return NOOP  # unreachable — the validator reads this as unsolvable
+            return NOOP  # unreachable, the validator reads this as unsolvable
 
         return self._steer_along(world)
 
@@ -62,7 +62,7 @@ class ScriptedPolicy(Policy):
 
     def _dodge_projectiles(self, world: World) -> Action | None:
         """Sidestep incoming projectiles. Without this the oracle cannot
-        certify projectile-dodging rooms at all — it would walk straight
+        certify projectile-dodging rooms at all; it would walk straight
         through fire and the validator would reject the whole genre."""
         player = world.player
         px, py = player.pos

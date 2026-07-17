@@ -1,6 +1,6 @@
 """Policy tests. The scripted A* oracle is tested end-to-end on real maps
 (it is the solvability validator); the LLM policy is tested with a fake
-client — no API key needed anywhere in the suite."""
+client; no API key is needed anywhere in the suite."""
 
 import numpy as np
 import pytest
@@ -66,7 +66,7 @@ def test_astar_returns_empty_when_walled_off():
 def test_astar_routes_around_hazard():
     from engine.world import HAZARD
     world = make_room()
-    world.grid[1:11, 6] = HAZARD  # hazard curtain with a gap at the border? no—full
+    world.grid[1:11, 6] = HAZARD  # hazard curtain with a gap at the border? no, full
     world.grid[1, 6] = 0          # one safe gap at the top
     world.spawn_player((2.0, 5.0))
     path = astar(world, (2.0, 5.0), (9.5, 5.5))

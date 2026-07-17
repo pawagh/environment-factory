@@ -24,7 +24,7 @@ TILE_NAMES = {FLOOR: "floor", WALL: "wall", HAZARD: "hazard",
               GOAL_ZONE: "goal_zone", COVER: "cover"}
 
 # Tiles that block movement. COVER blocks movement but not projectiles?
-# Keeping it simple and legible: COVER blocks both movement and projectiles —
+# Keeping it simple and legible: COVER blocks both movement and projectiles , 
 # it exists so enemies/projectiles can be dodged around it.
 SOLID_TILES = {WALL, COVER}
 

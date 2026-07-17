@@ -54,8 +54,10 @@ def cmd_generate(args) -> None:
     print(f"spec:   {spec.name}  theme={spec.metadata.get('theme')}  "
           f"{len(spec.grid[0])}x{len(spec.grid)}")
     print(f"valid:  {result.ok}  oracle_solve_ticks={result.solve_ticks}")
-    print(f"saved:  examples/{spec.name if args.no_cache else ''}"
-          if args.no_cache else f"saved:  {pipe._cache_path(args.prompt)}")
+    if args.no_cache:
+        print("not cached (--no-cache)")
+    else:
+        print(f"saved:  {pipe._cache_path(args.prompt)}")
 
 
 def cmd_run(args) -> None:

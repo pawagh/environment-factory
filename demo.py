@@ -1,6 +1,6 @@
 """The 90-second demo: python demo.py
 
-Split panel — left: the live environment; right: the LLM policy's reasoning
+Split panel. Left: the live environment. Right: the LLM policy's reasoning
 scratchpad, the objective checklist flipping live, and tick/action/reward.
 A text box at the bottom mutates the world while you watch:
 
@@ -12,7 +12,7 @@ Every edit is re-validated (A* solvability) before it replaces the world;
 rejected edits report why and leave the current world running.
 
 Works without an API key: the policy falls back to the scripted A* oracle
-and refinement falls back to keyword mutations — the demo never crashes.
+and refinement falls back to keyword mutations; the demo never crashes.
 
     python demo.py --policy scripted     # skip the LLM even with a key
     python demo.py --prompt "two locked doors guard the goal"
@@ -190,7 +190,7 @@ def build_frame(pygame, screen, session: Session, fonts, input_text: str) -> Non
             screen.blit(small.render(line, True, TEXT), (x, y))
             y += 18
     else:
-        screen.blit(small.render("scripted A* oracle — plans with full state,",
+        screen.blit(small.render("scripted A* oracle: plans with full state,",
                                  True, DIM), (x, y))
         screen.blit(small.render("no scratchpad. Run with an API key for the "
                                  "LLM policy.", True, DIM), (x, y + 18))
@@ -214,7 +214,7 @@ def build_frame(pygame, screen, session: Session, fonts, input_text: str) -> Non
     screen.blit(big.render("state", True, ACCENT), (x, y))
     y += 30
     action = session.last_action
-    action_text = "—"
+    action_text = ", "
     if action is not None:
         parts = [n for n, v in (("fwd", action.forward), ("back", action.backward),
                                 ("left", action.left), ("right", action.right)) if v]
@@ -233,7 +233,7 @@ def build_frame(pygame, screen, session: Session, fonts, input_text: str) -> Non
 
     if session.done:
         ok = session.tracker.is_complete()
-        banner = "SUCCESS — all objectives met" if ok else "EPISODE OVER"
+        banner = "SUCCESS, all objectives met" if ok else "EPISODE OVER"
         screen.blit(big.render(banner, True, OK if ok else BAD), (x, y + 6))
         y += 34
 
@@ -246,7 +246,7 @@ def build_frame(pygame, screen, session: Session, fonts, input_text: str) -> Non
     box = pygame.Rect(x, SIZE[1] - 54, w, 34)
     pygame.draw.rect(screen, PANEL_BG, box, border_radius=4)
     pygame.draw.rect(screen, DIM, box, width=1, border_radius=4)
-    prompt_text = input_text or "type to reshape the world — e.g. \"make it harder\""
+    prompt_text = input_text or "type to reshape the world, e.g. \"make it harder\""
     color = TEXT if input_text else DIM
     screen.blit(font.render(prompt_text[-62:], True, color), (box.x + 8, box.y + 8))
 
@@ -270,7 +270,7 @@ def run_live(args) -> None:
     import pygame
     pygame.init()
     screen = pygame.display.set_mode(SIZE)
-    pygame.display.set_caption("environment factory — live demo")
+    pygame.display.set_caption("environment factory, live demo")
     fonts = (_font(pygame, 15), _font(pygame, 13), _font(pygame, 17))
     clock = pygame.time.Clock()
 

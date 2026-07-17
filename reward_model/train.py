@@ -1,7 +1,7 @@
 """Reward-model bridge: code-defined truth -> pixel-based reward model.
 
-Deliberately toy-scale — a proof of pipeline, not a production model. It
-answers one question: can a small CNN recover the programmatic objective
+Kept at toy scale on purpose; it demonstrates the pipeline rather than a
+production model. It answers one question: can a small CNN recover the programmatic objective
 signal from the rendered frames alone? If yes (even imperfectly), the
 harness's code-ground-truth can supervise a pixel reward model at scale.
 
@@ -16,7 +16,7 @@ environment, derived from each spec's typed objectives:
     5 progress       mean over all objective bits
 
 Universal channels are what make held-out-environment evaluation
-meaningful — per-env objective slots would change meaning between
+meaningful, per-env objective slots would change meaning between
 environments and reduce "generalization" to slot-order luck.
 
 Training data comes from the scripted oracle with epsilon-noise (zero API
@@ -103,7 +103,7 @@ def load_episode(run_dir: Path):
 
 def load_dataset(runs_dir: str | Path):
     """Split by EPISODE DIRECTORY (each dir is one environment), so held-out
-    episodes are unseen environments — not unseen frames of seen ones.
+    episodes are unseen environments, not unseen frames of seen ones.
     The holdout is stratified by theme: a random split can leave a channel
     constant on the test set (e.g. no key/door envs drawn -> chain_done
     is identically 1 and its correlation is undefined)."""
@@ -139,7 +139,7 @@ def load_dataset(runs_dir: str | Path):
 class EpsilonNoisyPolicy:
     """Scripted oracle with epsilon-random actions: diversifies trajectories
     and produces genuine failure labels. Lives here (not policy/) because it
-    is a data-generation utility, not a baseline."""
+    is a data-generation utility rather than a baseline."""
 
     def __init__(self, epsilon: float = 0.15, seed: int = 0):
         from policy.scripted import ScriptedPolicy
@@ -165,7 +165,7 @@ class EpsilonNoisyPolicy:
 def ensure_dataset(runs_dir: str | Path, min_episodes: int = 90) -> None:
     """Generate recorded episodes from archive specs if runs/ is thin.
 
-    Seeds are offset by the existing episode count — reusing seeds across
+    Seeds are offset by the existing episode count, reusing seeds across
     top-up calls silently duplicates (spec, seed) trajectories, and a
     duplicate on both sides of the train/test split is leakage. Every
     third episode runs at high noise so failure labels (hazard contact,
